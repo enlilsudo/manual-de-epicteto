@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="pergaminho">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Curso Gilead — Encheiridion de Epicteto &amp; Corpus Hermeticum (Edição Bilíngue)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Sonnet Pergaminho (default) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Semantic */
+      --positive: #2f4a3a;
+      --warning: #8a5a19;
+      --focus: #6b1424;
+      --print-bg: #ffffff;
+      --print-ink: #000000;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+      --font-body: 'Crimson Pro', 'EB Garamond', Georgia, serif;
+      --font-greek: 'EB Garamond', 'Crimson Pro', Georgia, serif;
+      --font-label: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-hairline: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+      --highlight-mark: rgb(168 132 63 / 0.25);
+
+      /* Type scale — Narrative (Cormorant stepped slightly up for x-height) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+      --reader-font-size: 19px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="noite"] {
+      color-scheme: dark;
+      --background: #1c1714;
+      --surface-container-low: #241e1a;
+      --surface-container: #2c241f;
+      --surface-container-high: #382e27;
+      --on-surface: #efe6d4;
+      --on-surface-variant: #c4b8a4;
+      --outline: #c9a35a;
+      --outline-variant: #4a3f34;
+      --primary: #d98a95;
+      --on-primary: #1c1714;
+      --primary-container: #3a2326;
+      --on-primary-container: #f5d8dc;
+      --secondary: #8fb39b;
+      --tertiary: #c9a35a;
+      --error: #e38275;
+      --on-error: #1c1714;
+      --positive: #8fb39b;
+      --warning: #dbb06b;
+      --focus: #d98a95;
+      --paper-vignette: none;
+      --highlight-mark: rgb(201 163 90 / 0.24);
+    }
+
+    [data-theme="petroleo"] {
+      color-scheme: dark;
+      --background: #0d1d22;
+      --surface-container-low: #13282f;
+      --surface-container: #18333c;
+      --surface-container-high: #20424d;
+      --on-surface: #e8f0ef;
+      --on-surface-variant: #adc2c0;
+      --outline: #c8a862;
+      --outline-variant: #294c57;
+      --primary: #7ec7b8;
+      --on-primary: #0d1d22;
+      --primary-container: #173a3b;
+      --on-primary-container: #d2f1eb;
+      --secondary: #c8a862;
+      --tertiary: #c8a862;
+      --error: #eb8c80;
+      --on-error: #0d1d22;
+      --positive: #7ec7b8;
+      --warning: #dbb970;
+      --focus: #7ec7b8;
+      --paper-vignette: none;
+      --highlight-mark: rgb(126 199 184 / 0.22);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+      padding-block: var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+    .mono-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0;
+      color: var(--on-surface-variant);
+    }
+    .greek-text {
+      font-family: var(--font-greek);
+      letter-spacing: 0;
+      text-transform: none;
+      font-kerning: normal;
+      line-height: 1.72;
+    }
+
+    /* Header & Gilt Double Frame (Sonnet treatment 1) */
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .brand-identity {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand-tagline {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface-variant);
+    }
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .header-nav a {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-block: var(--space-xs);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .header-nav a:hover { border-bottom-color: var(--outline); }
+    .nav-dot { color: var(--outline); user-select: none; }
+
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      background-color: var(--surface-container-low);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.005em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hero-lede {
+      max-width: 62ch;
+      margin: 0 auto var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 1.125rem;
+    }
+
+    /* Key figures row between gilt rules (Sonnet treatment 3) */
+    .ruled-figures {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+      margin: var(--space-lg) auto 0;
+      max-width: 820px;
+    }
+    .figure-item { text-align: center; }
+    .figure-num {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    /* Verse block (Sonnet treatment 4) */
+    .verse-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .verse {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.18em;
+      line-height: 1.5;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-md);
+      margin: 0;
+    }
+    .verse cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Control Deck (Reading + Narration Studio) */
+    .control-deck {
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .deck-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 140px;
+    }
+    .control-group.grow { flex: 1 1 240px; }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Editorial Buttons & Inputs */
+    .btn-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--primary);
+      background-color: transparent;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn.active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-compact {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.74rem;
+    }
+
+    .field-input,
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 0;
+      border-bottom: 1px solid var(--on-surface-variant);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+    .field-select {
+      padding-right: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+    }
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--primary);
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    .range-wrap input[type="range"] {
+      flex: 1 1 110px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .range-readout {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      min-width: 3.4em;
+      text-align: right;
+      color: var(--on-surface);
+    }
+
+    /* Thematic Tags */
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tag-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tag-btn:hover { background-color: var(--surface-container); }
+    .tag-btn.active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Narration Status Strip */
+    .narration-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      font-size: 0.95rem;
+    }
+    .status-toast {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .status-toast.visible { display: block; }
+
+    /* Sumário */
+    .toc-panel {
+      border-block: var(--gilt-hairline);
+      padding-block: var(--space-lg);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-md);
+    }
+    .toc-work-title {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .toc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--gilt-hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-chip:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .toc-list a {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      border-bottom: var(--gilt-hairline);
+    }
+    .toc-list a:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Work Sections & Drop Caps (Sonnet treatment 2) */
+    .work-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+    .work-header {
+      text-align: center;
+      border-bottom: var(--gilt-rule);
+      padding-bottom: var(--space-md);
+    }
+    .work-header h2 {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: var(--headline-size);
+      margin-top: var(--space-xs);
+    }
+    .work-intro {
+      max-width: 65ch;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+    }
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.4em;
+      line-height: 0.85;
+      padding: 0.06em 0.1em 0 0;
+      color: var(--primary);
+    }
+
+    /* Rolo Chapter Entries */
+    .chapters-roll {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chapter-entry {
+      border-bottom: var(--gilt-hairline);
+      padding-bottom: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-entry.is-speaking {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .chapter-entry.is-hidden { display: none; }
+
+    .chapter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-block: var(--space-xs);
+    }
+    .chapter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    .chapter-toggle:hover { color: var(--primary); }
+    .chapter-caret {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--primary);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .chapter-entry[data-open="true"] .chapter-caret {
+      transform: rotate(90deg);
+    }
+    .chapter-theme-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 0.1rem 0.55rem;
+    }
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .action-link {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+    .action-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    .chapter-body {
+      display: none;
+      padding-top: var(--space-sm);
+    }
+    .chapter-entry[data-open="true"] .chapter-body {
+      display: block;
+    }
+
+    /* Bilingual Layout Modes */
+    .bilingual-grid {
+      display: grid;
+      gap: var(--space-lg);
+      font-size: var(--reader-font-size);
+    }
+    .bilingual-grid[data-mode="lado-a-lado"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bilingual-grid[data-mode="interlinear"] {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 68ch;
+    }
+    .bilingual-grid[data-mode="pt"] {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 68ch;
+    }
+    .bilingual-grid[data-mode="pt"] .lang-grc { display: none; }
+    .bilingual-grid[data-mode="grc"] {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 68ch;
+    }
+    .bilingual-grid[data-mode="grc"] .lang-pt { display: none; }
+
+    .lang-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .bilingual-grid[data-mode="lado-a-lado"] .lang-pt {
+      border-left: var(--gilt-hairline);
+      padding-left: var(--space-lg);
+    }
+    .lang-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface-variant);
+    }
+    .lang-col p {
+      margin: 0;
+    }
+    .search-mark {
+      background-color: var(--highlight-mark);
+      color: var(--on-surface);
+      padding-inline: 2px;
+    }
+
+    /* Ficha Catalográfica */
+    .catalog-section {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .catalog-card {
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .catalog-table th,
+    .catalog-table td {
+      padding: var(--space-xs) 0;
+      border-bottom: var(--gilt-hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+    .catalog-table th {
+      width: 36%;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--primary);
+      padding-right: var(--space-sm);
+    }
+    .bibtex-pre {
+      margin: 0;
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: var(--gilt-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      overflow-x: auto;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-colophon {
+      text-align: center;
+      border-top: var(--gilt-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .bilingual-grid[data-mode="lado-a-lado"] {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bilingual-grid[data-mode="lado-a-lado"] .lang-pt {
+        border-left: 0;
+        border-top: var(--gilt-hairline);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .ruled-figures {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .gilt-frame { padding: var(--space-lg) var(--space-md); }
+      .control-deck { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .control-deck, .chapter-actions, .header-nav, .toc-panel, .status-toast, .btn {
+        display: none !important;
+      }
+      body, .page-shell {
+        background: var(--print-bg) !important;
+        color: var(--print-ink) !important;
+        box-shadow: none !important;
+      }
+      .chapter-entry[data-open="false"] .chapter-body {
+        display: block;
+      }
+      body.print-visible-only .chapter-entry[data-open="false"] {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <header id="topo">
+        <div class="brand-bar">
+          <div class="brand-identity">
+            <a href="#topo" class="brand-name">Curso Gilead</a>
+            <span class="brand-tagline">Biblioteca Clássica · Edição Bilíngue em Rolo</span>
+          </div>
+          <nav class="header-nav" aria-label="Navegação principal">
+            <a href="#encheiridion">Encheiridion (1–53)</a>
+            <span class="nav-dot" aria-hidden="true">·</span>
+            <a href="#corpus-hermeticum">Corpus Hermeticum</a>
+            <span class="nav-dot" aria-hidden="true">·</span>
+            <a href="#sumario">Sumário</a>
+            <span class="nav-dot" aria-hidden="true">·</span>
+            <a href="#ficha-catalografica">Ficha Catalográfica</a>
+          </nav>
+        </div>
+
+        <div class="gilt-frame">
+          <div class="label-caps">Curso Gilead · Grego Antigo &amp; Português (BR)</div>
+          <h1 class="hero-title">Encheiridion de Epicteto &amp; Corpus Hermeticum</h1>
+          <p class="hero-lede">
+            Edição contínua em rolo para estudo comparado da filosofia estoica e da tradição hermética alexandrina,
+            reunindo os 53 capítulos do Manual de Epicteto (texto grego de Heinrich Schenkl, 1916) e os tratados
+            fundamentais do Corpus Hermeticum (<em>Poimandres</em> e diálogos selecionados) com narração neural pausada.
+          </p>
+
+          <div class="ruled-figures">
+            <div class="figure-item">
+              <div class="figure-num">53 Capítulos</div>
+              <div class="figure-caption">Encheiridion integral (Schenkl, 1916)</div>
+            </div>
+            <div class="figure-item">
+              <div class="figure-num">5 Tratados</div>
+              <div class="figure-caption">Poimandres (I §§ 1–32) e ciclos herméticos</div>
+            </div>
+            <div class="figure-item">
+              <div class="figure-num">2 Línguas</div>
+              <div class="figure-caption">Grego politônico e tradução comentada</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="verse-strip">
+          <blockquote class="verse">
+            «Τῶν ὄντων τὰ μέν ἐστιν ἐφ᾽ ἡμῖν, τὰ δὲ οὐκ ἐφ᾽ ἡμῖν.»
+            <cite>Epicteto, Encheiridion I, 1</cite>
+          </blockquote>
+          <blockquote class="verse">
+            «Ἐγώ εἰμι Ποιμάνδρης ὁ τῆς αὐθεντίας νοῦς· οἶδα ὃ βούλει καὶ σύνειμί σοι πανταχοῦ.»
+            <cite>Corpus Hermeticum, Poimandres I, 2</cite>
+          </blockquote>
+        </div>
+      </header>
+
+      <!-- Reading & Narration Controls -->
+      <section class="control-deck" aria-label="Controles de leitura e narração">
+        <div>
+          <div class="deck-section-title">
+            <span class="label-caps">Controles do Rolo &amp; Aparato Visual</span>
+            <span class="mono-meta" id="visible-count-badge">Carregando passagens…</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <span class="control-label">Tema de leitura</span>
+              <div class="btn-group" role="group" aria-label="Tema de leitura">
+                <button type="button" class="btn btn-compact active" data-theme-btn="pergaminho" onclick="setTheme('pergaminho')">Pergaminho</button>
+                <button type="button" class="btn btn-compact" data-theme-btn="noite" onclick="setTheme('noite')">Noite</button>
+                <button type="button" class="btn btn-compact" data-theme-btn="petroleo" onclick="setTheme('petroleo')">Petróleo</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Tamanho da fonte</span>
+              <div class="btn-group" role="group" aria-label="Tamanho da fonte">
+                <button type="button" class="btn btn-compact" onclick="adjustFontSize(-2)" aria-label="Diminuir fonte">A−</button>
+                <span class="btn btn-compact" style="cursor:default" id="font-size-readout">19px</span>
+                <button type="button" class="btn btn-compact" onclick="adjustFontSize(2)" aria-label="Aumentar fonte">A+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="work-filter">Obra exibida</label>
+              <select id="work-filter" class="field-select" onchange="setWorkFilter(this.value)">
+                <option value="all">Todas as obras</option>
+                <option value="encheiridion">Encheiridion (Epicteto)</option>
+                <option value="hermeticum">Corpus Hermeticum</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="bilingual-mode">Disposição bilíngue</label>
+              <select id="bilingual-mode" class="field-select" onchange="setBilingualMode(this.value)">
+                <option value="lado-a-lado">Lado a lado (Grego + PT)</option>
+                <option value="interlinear">Interlinear (Grego acima)</option>
+                <option value="pt">Somente Português</option>
+                <option value="grc">Somente Grego Antigo</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Capítulos no rolo</span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-compact" onclick="expandAll(true)">Abrir tudo</button>
+                <button type="button" class="btn btn-compact" onclick="expandAll(false)">Recolher tudo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="control-group grow">
+              <label class="control-label" for="search-input">Buscar no texto grego, tradução ou número do capítulo</label>
+              <input id="search-input" class="field-input" type="search" placeholder="Ex.: προαίρεσις, controle, Ποιμάνδρης, 17…" oninput="onSearchInput(this.value)">
+            </div>
+            <div class="control-group">
+              <span class="control-label">Ações do rolo</span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-compact" onclick="copyWholeVisible(false)">Copiar — tudo</button>
+                <button type="button" class="btn btn-compact" onclick="copyWholeVisible(true)">Copiar — só visível</button>
+                <button type="button" class="btn btn-compact" onclick="printRoll(false)">Imprimir — tudo</button>
+                <button type="button" class="btn btn-compact" onclick="printRoll(true)">Imprimir — só visível</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-tags" style="margin-top: var(--space-md);" aria-label="Filtros temáticos">
+            <span class="control-label" style="margin-right: var(--space-xs);">Temas:</span>
+            <button type="button" class="tag-btn active" data-topic="all" onclick="setTopicFilter('all')">Todos</button>
+            <button type="button" class="tag-btn" data-topic="controle" onclick="setTopicFilter('controle')">Dicotomia do Controle</button>
+            <button type="button" class="tag-btn" data-topic="etica" onclick="setTopicFilter('etica')">Ética &amp; Conduta</button>
+            <button type="button" class="tag-btn" data-topic="providencia" onclick="setTopicFilter('providencia')">Providência &amp; Papel</button>
+            <button type="button" class="tag-btn" data-topic="cosmogonia" onclick="setTopicFilter('cosmogonia')">Cosmogonia &amp; Luz</button>
+            <button type="button" class="tag-btn" data-topic="nous" onclick="setTopicFilter('nous')">Nous &amp; Regeneração</button>
+          </div>
+        </div>
+
+        <!-- Enhanced Natural Narration Studio -->
+        <div>
+          <div class="deck-section-title">
+            <span class="label-caps">Leitura em Voz Alta · Narrador Natural por Frases</span>
+            <span class="mono-meta" id="voice-quality-badge">Detectando vozes do navegador…</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group grow">
+              <label class="control-label" for="voice-select">Voz do narrador (prioridade automática para vozes neurais/naturais)</label>
+              <select id="voice-select" class="field-select" onchange="onVoiceChange(this.value)">
+                <option value="">Carregando vozes disponíveis…</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="narration-lang-mode">Idioma da narração</label>
+              <select id="narration-lang-mode" class="field-select" onchange="onNarrationLangChange(this.value)">
+                <option value="pt">Português (Narração fluida)</option>
+                <option value="bilingual">Bilíngue (Grego + Português)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="rate-slider">Ritmo da leitura</label>
+              <div class="range-wrap">
+                <input id="rate-slider" type="range" min="0.70" max="1.25" step="0.02" value="0.92" oninput="onRateChange(this.value)">
+                <span class="range-readout" id="rate-readout">0.92×</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="pitch-slider">Entonação (Tom)</label>
+              <div class="range-wrap">
+                <input id="pitch-slider" type="range" min="0.82" max="1.15" step="0.02" value="0.96" oninput="onPitchChange(this.value)">
+                <span class="range-readout" id="pitch-readout">0.96</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="pause-select">Pausa entre títulos e parágrafos</label>
+              <select id="pause-select" class="field-select" onchange="onPauseModeChange(this.value)">
+                <option value="curta">Curta (350 ms)</option>
+                <option value="calma" selected>Calma (650 ms)</option>
+                <option value="contemplativa">Contemplativa (1000 ms)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="btn-play-roll" onclick="playRollFromStart()">▶ Ouvir o rolo</button>
+              <button type="button" class="btn" id="btn-pause-roll" onclick="togglePauseSpeech()" disabled>⏸ Pausar</button>
+              <button type="button" class="btn" id="btn-next-roll" onclick="skipToNextSection()" disabled>⏭ Próxima seção</button>
+              <button type="button" class="btn" id="btn-stop-roll" onclick="stopSpeech()" disabled>■ Parar</button>
+              <button type="button" class="btn" onclick="testSelectedVoice()">Testar voz</button>
+            </div>
+          </div>
+
+          <div class="narration-status" id="narration-status" style="margin-top: var(--space-md);" aria-live="polite">
+            <span id="narration-status-text">Pronto para narrar. Textos longos são divididos automaticamente em frases para evitar cortes.</span>
+            <span class="mono-meta" id="narration-progress-meta"></span>
+          </div>
+        </div>
+
+        <div id="action-toast" class="status-toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Table of Contents (Sumário) -->
+      <section class="toc-panel" id="sumario" aria-label="Sumário das obras">
+        <div class="deck-section-title">
+          <span class="label-caps">Sumário Completo</span>
+          <button type="button" class="btn btn-compact" id="btn-toggle-toc" onclick="toggleToc()">Ocultar sumário</button>
+        </div>
+        <div class="toc-grid" id="toc-content">
+          <div>
+            <h3 class="toc-work-title">Ἐγχειρίδιον — Manual de Epicteto (Caps. 1–53)</h3>
+            <div class="toc-chips" id="toc-encheiridion"></div>
+          </div>
+          <div>
+            <h3 class="toc-work-title">Corpus Hermeticum — Tratados Selecionados</h3>
+            <ul class="toc-list" id="toc-hermeticum"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Bilingual Scroll -->
+      <main id="rolo-texto">
+        <section class="work-section" id="encheiridion" aria-labelledby="title-encheiridion">
+          <div class="work-header">
+            <div class="label-caps">Obra I · Estoicismo Imperial · Edição Teubner (Schenkl, 1916)</div>
+            <h2 id="title-encheiridion">Ἐγχειρίδιον — Manual de Epicteto</h2>
+          </div>
+          <p class="work-intro drop-cap">
+            Compilado por Arriano de Nicomédia a partir das dissertações orais de Epicteto (c. 50–135 d.C.),
+            o <em>Encheiridion</em> («o que se traz à mão») condensa em cinquenta e três capítulos a disciplina
+            estoica do juízo, do desejo e da ação reta diante do que depende e do que não depende de nós.
+          </p>
+          <div class="chapters-roll" id="roll-encheiridion"></div>
+        </section>
+
+        <section class="work-section" id="corpus-hermeticum" aria-labelledby="title-hermeticum" style="margin-top: var(--space-xl);">
+          <div class="work-header">
+            <div class="label-caps">Obra II · Tradição Hermética Alexandrina · Sécs. I–III d.C.</div>
+            <h2 id="title-hermeticum">Corpus Hermeticum — Ποιμάνδρης &amp; Tratados Fundamentais</h2>
+          </div>
+          <p class="work-intro drop-cap">
+            Atribuídos à figura mítica de Hermes Trismegisto, os tratados gregos do <em>Corpus Hermeticum</em>
+            articulam cosmogonia, teologia da Luz e ascensão do <em>Nous</em> (Intelecto). Esta edição reúne
+            integralmente o Tratado I (<em>Poimandres</em>, §§ 1–32) seguido das passagens nucleares dos Tratados IV, IX, XI e XIII.
+          </p>
+          <div class="chapters-roll" id="roll-hermeticum"></div>
+        </section>
+      </main>
+
+      <!-- Ficha Catalográfica -->
+      <section class="catalog-section" id="ficha-catalografica" aria-labelledby="title-ficha">
+        <div class="work-header" style="text-align:left;">
+          <div class="label-caps">Metadados Editoriais &amp; Fontes</div>
+          <h2 id="title-ficha">Ficha Catalográfica</h2>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <h3 style="font-family:var(--font-headline); font-style:italic; font-size:1.4rem;">Ἐγχειρίδιον (Encheiridion)</h3>
+            <table class="catalog-table">
+              <tbody>
+                <tr><th>Autor</th><td>Epicteto (comp. Flávio Arriano)</td></tr>
+                <tr><th>Idiomas</th><td>Grego Antigo (grc) &amp; Português (pt-BR)</td></tr>
+                <tr><th>Edição Grega</th><td>Heinrich Schenkl. Leipzig: Teubner, 1916 (Perseus Digital Library)</td></tr>
+                <tr><th>Modelo de Rolo</th><td>Inspirado em Pedra Angular (pedraangular.app.br)</td></tr>
+                <tr><th>URN</th><td class="mono-meta">urn:cts:greekLit:tlg0557.tlg002.perseus-grc2</td></tr>
+                <tr><th>DOI de Referência</th><td class="mono-meta">10.5281/zenodo.23068915</td></tr>
+                <tr><th>Licença Fonte Grega</th><td>CC-BY-SA-4.0</td></tr>
+              </tbody>
+            </table>
+            <pre class="bibtex-pre" id="bibtex-epicteto">@misc{gilead-epicteto-encheiridion,
+  author = {Epictetus},
+  title = {Ἐγχειρίδιον (Edição Bilíngue Curso Gilead)},
+  editor = {Heinrich Schenkl},
+  year = {1916},
+  publisher = {Teubner / Perseus / Curso Gilead},
+  note = {URN urn:cts:greekLit:tlg0557.tlg002.perseus-grc2}
+}</pre>
+            <div class="btn-group">
+              <button type="button" class="btn btn-compact" onclick="copyCitation('bibtex-epicteto', 'BibTeX de Epicteto copiado.')">Copiar BibTeX</button>
+              <button type="button" class="btn btn-compact" onclick="copyAbntCitation('epicteto')">Copiar ABNT</button>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <h3 style="font-family:var(--font-headline); font-style:italic; font-size:1.4rem;">Corpus Hermeticum (Ποιμάνδρης)</h3>
+            <table class="catalog-table">
+              <tbody>
+                <tr><th>Tradição</th><td>Hermetismo Greco-Egípcio (Hermes Trismegisto)</td></tr>
+                <tr><th>Idiomas</th><td>Grego Antigo (grc) &amp; Português (pt-BR)</td></tr>
+                <tr><th>Edição Grega</th><td>A. D. Nock &amp; A.-J. Festugière / Great Library Project (greatlibraryproject.com)</td></tr>
+                <tr><th>Conteúdo</th><td>Tratado I (Poimandres §§ 1–32) e Tratados IV, IX, XI, XIII</td></tr>
+                <tr><th>Organização</th><td>Curso Gilead — Edição Bilíngue em Rolo</td></tr>
+                <tr><th>Uso Acadêmico</th><td>Domínio público / Estudo filológico e filosófico</td></tr>
+              </tbody>
+            </table>
+            <pre class="bibtex-pre" id="bibtex-hermeticum">@book{gilead-corpus-hermeticum,
+  title = {Corpus Hermeticum: Poimandres e Tratados Selecionados},
+  editor = {A. D. Nock and A.-J. Festugière},
+  publisher = {Les Belles Lettres / Curso Gilead},
+  note = {Referência de leitura interlinear: Great Library Project}
+}</pre>
+            <div class="btn-group">
+              <button type="button" class="btn btn-compact" onclick="copyCitation('bibtex-hermeticum', 'BibTeX do Corpus Hermeticum copiado.')">Copiar BibTeX</button>
+              <button type="button" class="btn btn-compact" onclick="copyAbntCitation('hermeticum')">Copiar ABNT</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer-colophon">
+        <strong>Curso Gilead</strong> · Edição Bilíngue em Rolo Estático para Estudo Clássico · Grego Antigo e Português Brasileiro.
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CORPUS DATA — Encheiridion (53 chapters) + Corpus Hermeticum
+    // =========================================================================
+    const ENCHEIRIDION_DATA = [
+      {
+        n: 1, topic: `controle`, tag: `Dicotomia do Controle`,
+        grc: [
+          `Τῶν ὄντων τὰ μέν ἐστιν ἐφ᾽ ἡμῖν, τὰ δὲ οὐκ ἐφ᾽ ἡμῖν. ἐφ᾽ ἡμῖν μὲν ὑπόληψις, ὁρμή, ὄρεξις, ἔκκλισις καὶ ἑνὶ λόγῳ ὅσα ἡμέτερα ἔργα· οὐκ ἐφ᾽ ἡμῖν δὲ τὸ σῶμα, ἡ κτῆσις, δόξαι, ἀρχαὶ καὶ ἑνὶ λόγῳ ὅσα οὐχ ἡμέτερα ἔργα.`,
+          `καὶ τὰ μὲν ἐφ᾽ ἡμῖν ἐστι φύσει ἐλεύθερα, ἀκώλυτα, ἀπαραπόδιστα, τὰ δὲ οὐκ ἐφ᾽ ἡμῖν ἀσθενῆ, δοῦλα, κωλυτά, ἀλλότρια. μέμνησο οὖν, ὅτι, ἐὰν τὰ φύσει δοῦλα ἐλεύθερα οἰηθῇς καὶ τὰ ἀλλότρια ἴδια, ἐμποδισθήσῃ, πενθήσεις, ταραχθήσῃ, μέμψῃ καὶ θεοὺς καὶ ἀνθρώπους.`,
+          `εὐθὺς οὖν πάσῃ φαντασίᾳ τραχείᾳ μελέτα ἐπιλέγειν ὅτι «φαντασία εἶ καὶ οὐ πάντως τὸ φαινόμενον.» ἔπειτα ἐξέταζε αὐτὴν καὶ δοκίμαζε τοῖς κανόσι τούτοις οἷς ἔχεις, πρώτῳ δὲ τούτῳ καὶ μάλιστα, πότερον περὶ τὰ ἐφ᾽ ἡμῖν ἐστιν ἢ περὶ τὰ οὐκ ἐφ᾽ ἡμῖν· κἂν περί τι τῶν οὐκ ἐφ᾽ ἡμῖν ᾖ, πρόχειρον ἔστω τὸ «οὐδὲν πρὸς ἐμέ.»`
+        ],
+        pt: [
+          `Das coisas que existem, umas dependem de nós e outras não dependem de nós. Dependem de nós o juízo, o impulso, o desejo, a aversão e, em uma palavra, tudo quanto é obra nossa; não dependem de nós o corpo, as posses, a reputação, os cargos e, em suma, tudo quanto não é obra nossa.`,
+          `As coisas que dependem de nós são por natureza livres, sem impedimentos e sem entraves; as que não dependem de nós são frágeis, servis, sujeitas a obstáculos e alheias. Lembra-te, pois: se tomares por livres as coisas por natureza servis e por próprias as alheias, sofrerás entraves, lamentarás, ficarás perturbado e censurarás tanto os deuses quanto os homens.`,
+          `Portanto, diante de toda impressão áspera, habitua-te a dizer de imediato: «És apenas uma impressão, e de modo algum aquilo que aparentas.» Em seguida, examina-a segundo as regras que possuis, e antes de tudo por esta: se diz respeito ao que depende de nós ou ao que não depende; e, se disser respeito a algo que não depende de nós, esteja pronto o pensamento: «Nada tem a ver comigo.»`
+        ]
+      },
+      {
+        n: 2, topic: `controle`, tag: `Desejo e Aversão`,
+        grc: [
+          `Μέμνησο, ὅτι ὀρέξεως ἐπαγγελία ἐπιτυχία οὗ ὀρέγῃ, ἐκκλίσεως ἐπαγγελία τὸ μὴ περιπεσεῖν ἐκείνῳ ὃ ἐκκλίνεις, καὶ ὁ μὲν ἐν ὀρέξει ἀποτυγχάνων ἀτυχής, ὁ δὲ ἐν ἐκκλίσει περιπίπτων δυστυχής.`,
+          `ἆρον οὖν τὴν ἔκκλισιν ἀπὸ πάντων τῶν οὐκ ἐφ᾽ ἡμῖν καὶ μετάθες ἐπὶ τὰ παρὰ φύσιν τῶν ἐφ᾽ ἡμῖν. τὴν ὄρεξιν δὲ παντελῶς ἐπὶ τοῦ παρόντος ἄνελε· ἄν τε γὰρ ὀρέγῃ τῶν οὐκ ἐφ᾽ ἡμῖν τινος, ἀτυχεῖν ἀνάγκη, τῶν τε ἐφ᾽ ἡμῖν, ὅσων ὀρέγεσθαι καλὸν ἄν, οὐδὲν οὐδέπω σοι πάρεστι.`
+        ],
+        pt: [
+          `Lembra-te de que a promessa do desejo é alcançar aquilo que desejas, e a promessa da aversão é não cair naquilo que evitas; quem fracassa no desejo é infeliz, e quem cai no que evita é desventurado.`,
+          `Retira, pois, a aversão de tudo aquilo que não depende de nós e transfere-a para o que, estando em nosso poder, é contrário à natureza. Quanto ao desejo, suspende-o por completo por ora: pois, se desejares algo fora de teu poder, necessariamente fracassarás; e, quanto ao que depende de nós, ainda não dominas o que seria belo desejar. Usa apenas o impulso e a recusa, de modo leve, com reserva e sem precipitação.`
+        ]
+      },
+      {
+        n: 3, topic: `controle`, tag: `Apego e Impermanência`,
+        grc: [
+          `Ἐφ᾽ ἑκάστου τῶν ψυχαγωγούντων ἢ χρείαν παρεχόντων ἢ στεργομένων μέμνησο ἐπιλέγειν, ὁποῖόν ἐστιν, ἀπὸ τῶν σμικροτάτων ἀρξάμενος· ἂν χύτραν στέργῃς, ὅτι «χύτραν στέργω»· κατεαγείσης γὰρ αὐτῆς οὐ ταραχθήσῃ. ἂν παιδίον σαυτοῦ καταφιλῇς ἢ γυναῖκα, ὅτι «ἄνθρωπον καταφιλεῖς»· ἀποθανόντος γὰρ οὐ ταραχθήσῃ.`
+        ],
+        pt: [
+          `Diante de cada coisa que te deleita, te serve ou amas, lembra-te de dizer a ti mesmo o que ela é, começando pelas menores: se amas um vaso de barro, dize «amo um vaso de barro»; assim, se vier a quebrar-se, não te perturbarás. Se beijas teu filho ou tua esposa, dize que beijas um ser humano mortal; assim, se morrer, não serás tomado pela turbação.`
+        ]
+      },
+      {
+        n: 4, topic: `etica`, tag: `Serenidade na Ação`,
+        grc: [
+          `Ὅταν ἅπτεσθαι τινὸς ἔργου μέλλῃς, ὑπομίμνῃσκε σεαυτόν, ὁποῖόν ἐστι τὸ ἔργον. ἐὰν λουσόμενος ἀπίῃς, πρόβαλλε σεαυτῷ τὰ γινόμενα ἐν βαλανείῳ, τοὺς ἀπορραίνοντας, τοὺς ἐγκρουομένους, τοὺς λοιδοροῦντας, τοὺς κλέπτοντας. καὶ οὕτως ἀσφαλέστερον ἅψῃ τοῦ ἔργου, ἐὰν ἐπιλέγῃς εὐθὺς ὅτι «λούσασθαι θέλω καὶ τὴν ἐμαυτοῦ προαίρεσιν κατὰ φύσιν ἔχουσαν τηρῆσαι.»`
+        ],
+        pt: [
+          `Quando estiveres prestes a empreender qualquer tarefa, recorda a ti mesmo de que natureza ela é. Se fores ao banho público, representa de antemão o que ali sucede: uns respingam água, outros empurram, outros injuriam, outros furtam. E assim entrarás na atividade com maior segurança se disseres desde logo: «Quero banhar-me e, ao mesmo tempo, manter minha escolha moral em conformidade com a natureza.» O mesmo vale para toda ação.`
+        ]
+      },
+      {
+        n: 5, topic: `controle`, tag: `Juízos sobre as Coisas`,
+        grc: [
+          `Ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα. οἷον ὁ θάνατος οὐδὲν δεινόν, ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο, ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν.`,
+          `ὅταν οὖν ἐμποδιζώμεθα ἢ ταρασσώμεθα ἢ λυπώμεθα, μηδέποτε ἄλλον αἰτιώμεθα, ἀλλ᾽ ἑαυτούς, τοῦτ᾽ ἔστι τὰ ἑαυτῶν δόγματα. ἀπαιδεύτου ἔργον τὸ ἄλλοις ἐγκαλεῖν, ἐφ᾽ οἷς αὐτὸς πράσσει κακῶς· ἠργμένου παιδεύεσθαι τὸ ἑαυτῷ· πεπαιδευμένου τὸ μήτε ἄλλῳ μήτε ἑαυτῷ.`
+        ],
+        pt: [
+          `Não são as coisas que perturbam os homens, mas os juízos que eles formam sobre as coisas. Assim, a morte não é nada de terrível — do contrário, também teria parecido terrível a Sócrates —, mas o juízo sobre a morte, de que ela é terrível, eis aí o que é terrível.`,
+          `Quando, pois, formos impedidos, perturbados ou entristecidos, jamais acusemos a outro, mas a nós mesmos, isto é, aos nossos próprios juízos. É próprio de quem não tem formação culpar os outros pelos males que sofre; de quem começa a educar-se, culpar a si mesmo; e de quem completou sua educação, não culpar nem a outro nem a si próprio.`
+        ]
+      },
+      {
+        n: 6, topic: `controle`, tag: `Uso das Impressões`,
+        grc: [
+          `Μὴ ἐπὶ μηδενὶ ἐπαρθῇς ἀλλοτρίῳ προτερήματι. εἰ ὁ ἵππος ἐπαιρόμενος ἔλεγεν ὅτι «καλός εἰμι», οἰστὸν ἂν ἦν· σὺ δὲ ὅταν λέγῃς ἐπαιρόμενος ὅτι «ἵππον καλὸν ἔχω», ἴσθι ὅτι ἐπὶ ἵππου ἀγαθῷ ἐπαίρῃ. τί οὖν ἐστι σόν; χρῆσις φαντασιῶν.`
+        ],
+        pt: [
+          `Não te ensoberbeças por nenhuma excelência alheia. Se um cavalo dissesse com orgulho «sou belo», seria suportável; mas quando dizes com orgulho «tenho um belo cavalo», sabe que te orgulhas de um bem do cavalo. O que é, então, verdadeiramente teu? O reto uso das impressões.`
+        ]
+      },
+      {
+        n: 7, topic: `providencia`, tag: `O Chamado do Piloto`,
+        grc: [
+          `Καθάπερ ἐν πλῷ τοῦ πλοίου καθορμισθέντος εἰ ἐξέλθοις ὑδρεύσασθαι, ὁδοῦ μὲν πάρεργον καὶ κοχλίδιον ἀναλέξῃ καὶ βολβάριον, τετάσθαι δὲ δεῖ τὴν διάνοιαν ἐπὶ τὸ πλοῖον καὶ συνεχῶς ἐπιστρέφεσθαι, μή ποτε ὁ κυβερνήτης καλέσῃ, κἂν καλέσῃ, πάντα ἐκεῖνα ἀφιέναι, ἵνα μὴ δεδεμένος ἐμβληθῇς ὡς τὰ πρόβατα· οὕτω καὶ ἐν τῷ βίῳ.`
+        ],
+        pt: [
+          `Como em uma viagem marítima, quando o navio ancora e desembarcas para buscar água, podes pelo caminho apanhar alguma concha ou pequena raiz; todavia, tua atenção deve permanecer voltada para o navio e voltar-se continuamente para ver se o piloto chama. E, se ele chamar, deves largar tudo aquilo para não seres jogado a bordo atado como os carneiros. Assim também ocorre na vida: se te forem dados esposa e filhos em lugar de conchas, nada impede; mas, se o piloto chamar, corre para o navio deixando tudo sem olhar para trás.`
+        ]
+      },
+      {
+        n: 8, topic: `providencia`, tag: `Aceitação do Real`,
+        grc: [
+          `Μὴ ζήτει τὰ γινόμενα γίνεσθαι ὡς θέλεις, ἀλλὰ θέλε τὰ γινόμενα ὡς γίνεται καὶ εὐροήσεις.`
+        ],
+        pt: [
+          `Não procures que os acontecimentos ocorram como tu queres, mas quer que os acontecimentos ocorram exatamente como ocorrem, e tua vida fluirá em serenidade.`
+        ]
+      },
+      {
+        n: 9, topic: `controle`, tag: `Obstáculo do Corpo`,
+        grc: [
+          `Νόσος σώματός ἐστιν ἐμπόδιον, προαιρέσεως δὲ οὔ, ἐὰν μὴ αὐτὴ θέλῃ. χώλανσις σκέλους ἐστὶν ἐμπόδιον, προαιρέσεως δὲ οὔ. καὶ τοῦτο ἐφ᾽ ἑκάστου τῶν ἐμπιπτόντων ἐπίλεγε· εὑρήσεις γὰρ αὐτὸ ἄλλου τινὸς ἐμπόδιον, σὸν δὲ οὔ.`
+        ],
+        pt: [
+          `A doença é um impedimento para o corpo, não para a escolha moral, a menos que ela própria o queira. A claudicação é um impedimento para a perna, não para a escolha moral. Dize o mesmo diante de cada contratempo que sobrevier: descobrirás que ele é obstáculo para alguma outra coisa, mas não para ti.`
+        ]
+      },
+      {
+        n: 10, topic: `etica`, tag: `Recursos Interiores`,
+        grc: [
+          `Ἐφ᾽ ἑκάστου τῶν προσπιπτόντων μέμνησο ἐπιστρέφων ἐπὶ σεαυτὸν ζητεῖν, τίνα δύναμιν ἔχεις πρὸς τὴν χρῆσιν αὐτοῦ. ἐὰν καλὸν ἴδῃς ἢ καλήν, εὑρήσεις δύναμιν πρὸς ταῦτα ἐγκράτειαν· ἐὰν πόνος προσφέρηται, εὑρήσεις καρτερίαν· ἂν λοιδορία, εὑρήσεις ἀνεξικακίαν.`
+        ],
+        pt: [
+          `Diante de tudo o que te sobrevém, lembra-te de voltar-te para ti mesmo e investigar que faculdade possuis para fazer uso disso. Se contemplas a beleza, encontrarás a temperança; se surge a fadiga, encontrarás a firmeza; se sobrevém a injúria, encontrarás a paciência.`
+        ]
+      },
+      {
+        n: 11, topic: `providencia`, tag: `Restituição`,
+        grc: [
+          `Μηδέποτε ἐπὶ μηδενὸς εἴπῃς ὅτι «ἀπώλεσα αὐτό», ἀλλ᾽ ὅτι «ἀπέδωκα.» τὸ παιδίον ἀπέθανεν; ἀπεδόθη. ἡ γυνὴ ἀπέθανεν; ἀπεδόθη. «τὸ χωρίον ἀφῃρέθην.» οὐκοῦν καὶ τοῦτο ἀπεδόθη. «ἀλλὰ κακὸς ὁ ἀφελόμενος.» τί δὲ σοὶ μέλει, διὰ τίνος σε ὁ δοὺς ἀπῄτησε; μέχρι δ᾽ ἂν διδῷ, ὡς ἀλλοτρίου αὐτοῦ ἐπιμελοῦ, ὡς τοῦ πανδοχείου οἱ παριόντες.`
+        ],
+        pt: [
+          `Jamais digas acerca de coisa alguma «perdi-a», mas sim «restituí-a». Morreu teu filho? Foi restituído. Morreu tua esposa? Foi restituída. «Tiraram-me a propriedade.» Também esta foi restituída. «Mas quem ma tirou é mau!» Que te importa por meio de quem Aquele que te deu pediu de volta? Enquanto Ele ta concede, cuida dela como de bem alheio, tal como os viajantes cuidam da hospedaria.`
+        ]
+      },
+      {
+        n: 12, topic: `etica`, tag: `Progresso Moral`,
+        grc: [
+          `Εἰ προκόψαι θέλεις, ἄφες τοὺς τοιούτους ἐπιλογισμούς· «ἐὰν ἀμελήσω τῶν ἐμῶν, οὐχ ἕξω διατροφάς· ἐὰν μὴ κολάσω τὸν παῖδα, πονηρὸς ἔσται.» κρεῖττον γὰρ λιμῷ ἀποθανεῖν ἄλυπον καὶ ἄφοβον γενόμενον ἢ ζῆν ἐν ἀφθόνοις ταρασσόμενον.`
+        ],
+        pt: [
+          `Se queres progredir, abandona raciocínios como estes: «Se eu descuidar de meus negócios, não terei sustento; se não castigar o servo, ele se tornará mau.» É melhor morrer de fome, porém livre de dor e de medo, do que viver na abundância em contínua perturbação. Começa pelas coisas pequenas: derramou-se o azeite, roubaram o vinho — dize a ti mesmo: «Por esse preço compra-se a tranquilidade, por esse preço a imperturbabilidade.»`
+        ]
+      },
+      {
+        n: 13, topic: `etica`, tag: `Renúncia à Vaidade`,
+        grc: [
+          `Εἰ προκόψαι θέλεις, ὑπόμεινον ἕνεκα τῶν ἐκτὸς ἀνόητος δόξαι καὶ ἠλίθιος, μηδὲν βούλου δοκεῖν ἐπίστασθαι· κἂν δόξῃς τισὶν εἶναί τις, ἀπίστει σεαυτῷ.`
+        ],
+        pt: [
+          `Se queres progredir, suporta parecer insensato e tolo no tocante às coisas exteriores; não queiras parecer entendido em nada; e, se pareceres a alguns ser alguém importante, desconfia de ti mesmo.`
+        ]
+      },
+      {
+        n: 14, topic: `controle`, tag: `Liberdade Interior`,
+        grc: [
+          `Ἐὰν θέλῃς τὰ τέκνα σου καὶ τὴν γυναῖκα καὶ τοὺς φίλους σου πάντοτε ζῆν, ἠλίθιος εἶ· τὰ γὰρ μὴ ἐπὶ σοὶ θέλεις ἐπὶ σοὶ εἶναι καὶ τὰ ἀλλότρια σὰ εἶναι. ὅστις οὖν ἐλεύθερος εἶναι βούλεται, μήτε θελέτω τι μήτε φευγέτω τι τῶν ἐπ᾽ ἄλλοις· εἰ δὲ μή, δουλεύειν ἀνάγκη.`
+        ],
+        pt: [
+          `Se queres que teus filhos, tua esposa e teus amigos vivam para sempre, és insensato: queres que dependa de ti o que não depende de ti, e que seja teu o que é alheio. Quem quer ser livre, portanto, nada deseje nem tema do que depende de outros; do contrário, será forçosamente escravo.`
+        ]
+      },
+      {
+        n: 15, topic: `etica`, tag: `O Banquete da Vida`,
+        grc: [
+          `Μέμνησο, ὅτι ὡς ἐν συμποσίῳ σε δεῖ ἀναστρέφεσθαι. περιφερόμενον γέγονέ τι κατὰ σέ· ἐκτείνας τὴν χεῖρα κοσμίως μετάλαβε. παρέρχεται· μὴ κάτεχε. οὔπω ἥκει· μὴ ἐπίβαλλε πόρρω τὴν ὄρεξιν, ἀλλὰ περίμενε, μέχρις ἂν γένηται κατὰ σέ. οὕτω πρὸς τέκνα, οὕτω πρὸς γυναῖκα, οὕτω πρὸς ἀρχάς, οὕτω πρὸς πλοῦτον· καὶ ἔσῃ ποτὲ ἄξιος τῶν θεῶν συμπότης.`
+        ],
+        pt: [
+          `Lembra-te de que deves conduzir-te na vida como em um banquete. Chega até ti a travessa que circula: estende a mão e serve-te com moderação. Passa adiante: não a retenhas. Ainda não veio: não lances longe o teu desejo, mas espera até que chegue a ti. Procede assim com os filhos, com a esposa, com os cargos, com a riqueza; e um dia serás digno conviva dos deuses.`
+        ]
+      },
+      {
+        n: 16, topic: `etica`, tag: `Compaixão Lúcida`,
+        grc: [
+          `Ὅταν κλαίοντα ἴδῃς τινὰ ἐν πένθει ἢ ἀποδημοῦντος τέκνου ἢ ἀπολωλεκότα τὰ ἑαυτοῦ, πρόσεχε μή σε ἡ φαντασία συναρπάσῃ ὡς ἐν κακοῖς ὄντος αὐτοῦ τοῖς ἐκτός, ἀλλ᾽ εὐθὺς ἔστω πρόχειρον ὅτι «τοῦτον θλίβει οὐ τὸ συμβεβηκός (ἄλλον γὰρ οὐ θλίβει), ἀλλὰ τὸ δόγμα τὸ περὶ τούτου.» μέχρι μέντοι λόγου μὴ ὄκνει συμπεριφέρεσθαι αὐτῷ, κἂν οὕτω τύχῃ, καὶ συνεπιστενάξαι· πρόσεχε μέντοι μὴ καὶ ἔσωθεν στενάξῃς.`
+        ],
+        pt: [
+          `Quando vires alguém chorar em luto — seja pela partida de um filho, seja por haver perdido seus bens —, cuida para que a impressão não te arraste a crer que ele está em males reais por causa do exterior; mas tem pronto que não é o ocorrido que o aflige (pois não aflige a outro), e sim o juízo que faz a respeito. Até às palavras, não hesites em solidarizar-te com ele e, se couber, gemer junto; cuida, porém, para não gemeres também por dentro.`
+        ]
+      },
+      {
+        n: 17, topic: `providencia`, tag: `O Papel no Drama`,
+        grc: [
+          `Μέμνησο, ὅτι ὑποκριτὴς εἶ δράματος, οἵου ἂν θέλῃ ὁ διδάσκαλος· ἂν βραχύ, βραχέος· ἂν μακρόν, μακροῦ· ἂν πτωχὸν ὑποκρίνασθαί σε θέλῃ, ἵνα καὶ τοῦτον εὐφυῶς ὑποκρίνῃ· ἂν χωλόν, ἂν ἄρχοντα, ἂν ἰδιώτην. σὸν γὰρ τοῦτ᾽ ἔστι, τὸ δοθὲν ὑποκρίνασθαι πρόσωπον καλῶς· ἐκλέξασθαι δ᾽ αὐτὸ ἄλλου.`
+        ],
+        pt: [
+          `Lembra-te de que és ator de um drama tal qual o autor o quis: se curto, de um drama curto; se longo, de um drama longo. Se ele quiser que representes o papel de um mendigo, representa-o com destreza; igualmente se for o de um coxo, de um magistrado ou de um simples cidadão. Pois a ti cabe representar bem o papel que te foi confiado; escolhê-lo cabe a Outro.`
+        ]
+      },
+      {
+        n: 18, topic: `providencia`, tag: `Presságios`,
+        grc: [
+          `Κόραξ ὅταν μὴ αἴσιον κράξῃ, μὴ συναρπαζέτω σε ἡ φαντασία· ἀλλ᾽ εὐθὺς διαίρει παρὰ σεαυτῷ καὶ λέγε ὅτι «τούτων ἐμοὶ οὐδὲν ἐπισημαίνεται, ἀλλ᾽ ἢ τῷ σωματίῳ μου ἢ τῷ κτησειδίῳ μου ἢ τῷ δοξαρίῳ μου ἢ τοῖς τέκνοις ἢ τῇ γυναικί. ἐμοὶ δὲ πάντα αἴσια σημαίνεται, ἐὰν ἐγὼ θέλω· ὅ τι γὰρ ἂν τούτων ἀποβαίνῃ, ἐπ᾽ ἐμοί ἐστιν ὠφεληθῆναι ἀπ᾽ αὐτοῦ.»`
+        ],
+        pt: [
+          `Quando um corvo grasnar um mau presságio, que a impressão não te arrebate; distingue de imediato em ti mesmo e dize: «Nada disso anuncia mal para mim, mas no máximo para meu pequeno corpo, minhas posses, minha reputação, meus filhos ou minha esposa. Para mim, todos os sinais são favoráveis, se eu o quiser; pois, seja o que for que suceda, está em meu poder tirar proveito disso.»`
+        ]
+      },
+      {
+        n: 19, topic: `controle`, tag: `Invencibilidade`,
+        grc: [
+          `Ἀνίκητος εἶναι δύνασαι, ἐὰν εἰς μηδένα ἀγῶνα καταβαίνῃς, ὃν οὐκ ἔστιν ἐπὶ σοὶ νικῆσαι. ὅρα μήποτε ἰδών τινα προτιμώμενον ἢ μέγα δυνάμενον ἢ ἄλλως εὐδοκιμοῦντα μακαρίσῃς, ὑπὸ τῆς φαντασίας συναρπασθείς.`
+        ],
+        pt: [
+          `Podes ser invencível se não entrares em nenhum combate cuja vitória não dependa de ti. Cuida para que, ao veres alguém receber honras, exercer grande poder ou gozar de fama, não o declares bem-aventurado, arrastado pela aparência; pois, se a essência do bem está no que depende de nós, não há lugar para inveja nem ciúme.`
+        ]
+      },
+      {
+        n: 20, topic: `etica`, tag: `Ofensa e Juízo`,
+        grc: [
+          `Μέμνησο, ὅτι οὐχ ὁ λοιδορῶν ἢ ὁ τύπτων ὑβρίζει, ἀλλὰ τὸ δόγμα τὸ περὶ τούτων ὡς ὑβριζόντων. ὅταν οὖν ἐρεθίσῃ σέ τις, ἴσθι ὅτι ἡ σή σε ὑπόληψις ἠρέθικε. πειρῶ οὖν ἐν πρώτοις ὑπὸ τῆς φαντασίας μὴ συναρπασθῆναι· ἂν γὰρ ἅπαξ χρόνου καὶ διατριβῆς τύχῃς, ῥᾷον κρατήσεις σεαυτοῦ.`
+        ],
+        pt: [
+          `Lembra-te de que não te ultraja quem te insulta ou fere, mas o teu juízo de que essas coisas constituem um ultraje. Portanto, quando alguém te irritar, sabe que foi a tua própria opinião que te irritou. Esforça-te antes de tudo por não seres arrastado pela impressão: se ganhares tempo e demora, dominar-te-ás mais facilmente.`
+        ]
+      },
+      {
+        n: 21, topic: `providencia`, tag: `Diante dos Olhos`,
+        grc: [
+          `Θάνατος καὶ φυγὴ καὶ πάντα τὰ δεινὰ φαινόμενα πρὸ ὀφθαλμῶν ἔστω σοι καθ᾽ ἡμέραν, μάλιστα δὲ πάντων ὁ θάνατος· καὶ οὐδὲν οὐδέποτε οὔτε ταπεινὸν ἐνθυμηθήσῃ οὔτε ἄγαν ἐπιθυμήσεις τινός.`
+        ],
+        pt: [
+          `Que a morte, o exílio e tudo quanto parece terrível estejam diante de teus olhos cada dia — e, acima de tudo, a morte; assim jamais conceberás pensamento vil nem desejarás coisa alguma com excesso.`
+        ]
+      },
+      {
+        n: 22, topic: `etica`, tag: `Zombaria do Vulgo`,
+        grc: [
+          `Εἰ φιλοσοφίας ἐπιθυμεῖς, παρασκευάζου αὐτόθεν ὡς καταγελασθησόμενος, ὡς καταμωκησομένων σου πολλῶν, ὡς ἐρούντων ὅτι «ἄφνω φιλόσοφος ἡμῖν ἐπανελήλυθε». σὺ δὲ τῦφον μὲν μὴ ἔχε, τῶν δὲ βελτίστων σοι φαινομένων οὕτως ἔχου, ὡς ὑπὸ τοῦ θεοῦ τεταγμένος εἰς ταύτην τὴν χώραν.`
+        ],
+        pt: [
+          `Se aspiras à filosofia, prepara-te desde já para seres alvo de riso e escárnio de muitos, que dirão: «De repente voltou feito filósofo!» Não tenhas arrogância, mas mantém-te firme naquilo que te parece o melhor, como quem foi posto por Deus nesse posto; se perseverares, os mesmos que riam acabarão admirando-te.`
+        ]
+      },
+      {
+        n: 23, topic: `etica`, tag: `Aprovação Exterior`,
+        grc: [
+          `Ἐάν ποτέ σοι γένηται ἔξω στραφῆναι πρὸς τὸ βούλεσθαι ἀρέσαι τινί, ἴσθι ὅτι ἀπώλεσας τὴν ἔνστασιν. ἀρκοῦ οὖν ἐν παντὶ τῷ εἶναι φιλόσοφος· εἰ δὲ καὶ δοκεῖν βούλει, σαυτῷ φαίνου καὶ ἱκανὸς ἔσῃ.`
+        ],
+        pt: [
+          `Se alguma vez te voltares para o exterior desejando agradar a alguém, sabe que perdeste teu propósito de vida. Contenta-te, pois, em tudo, em ser filósofo; e, se quiseres também parecê-lo, parece-o a ti mesmo, e isso bastará.`
+        ]
+      },
+      {
+        n: 24, topic: `etica`, tag: `Dignidade e Serviço`,
+        grc: [
+          `Μή σε θλιβέτωσαν οἱ τοιοῦτοι διαλογισμοί· «ἄτιμος ἐγὼ βιώσομαι καὶ οὐδεὶς οὐδαμοῦ.» εἰ γὰρ ἡ ἀτιμία ἐστὶ κακόν, οὐ δύνασαι ἐν κακῷ εἶναι δι᾽ ἄλλον, οὐ μᾶλλον ἢ ἐν αἰσχρῷ. μή τι οὖν σόν ἐστιν ἔργον τὸ ἀρχῆς τυχεῖν ἢ παραληφθῆναι ἐφ᾽ ἑστίασιν; οὐδαμῶς. ἀλλὰ τῷ οἰκείῳ αἰδήμονι καὶ πιστῷ· φύλαξον ταῦτα καὶ εὐεργετήσεις τὴν πατρίδα.`
+        ],
+        pt: [
+          `Não te aflijam pensamentos como: «Viverei sem honrarias e não serei ninguém em parte alguma.» Pois, se a falta de honraria é um mal, não podes estar em um mal por causa de outrem, não mais do que na torpeza. Acaso é obra tua obter magistraturas ou ser convidado para banquetes? De modo algum. Mas conservar-te pudico e fiel é teu dever; guarda isso e servirás verdadeiramente à pátria.`
+        ]
+      },
+      {
+        n: 25, topic: `controle`, tag: `O Preço das Coisas`,
+        grc: [
+          `Προετιμήθη σού τις ἐν ἑστιάσει ἢ ἐν προσαγορεύσει ἢ ἐν τῷ παραληφθῆναι εἰς συμβουλίαν; εἰ μὲν ἀγαθὰ ταῦτά ἐστι, χαίρειν σε δεῖ ὅτι ἔτυχεν αὐτῶν ἐκεῖνος· εἰ δὲ κακά, μὴ ἄχθου ὅτι σὺ αὐτῶν οὐκ ἔτυχες. μέμνησο δέ, ὅτι οὐ δύνασαι μὴ ταὐτὰ ποιῶν πρὸς τὸ τυγχάνειν τῶν οὐκ ἐφ᾽ ἡμῖν τῶν ἴσων ἀξιοῦσθαι.`
+        ],
+        pt: [
+          `Alguém foi preferido a ti em um banquete, em uma saudação ou em um conselho? Se essas coisas são bens, deves alegrar-te porque o outro os obteve; se são males, não te aflijas por não os teres alcançado. Lembra-te de que não podes, sem fazer as mesmas concessões que compram o que não depende de nós, pretender receber a mesma paga.`
+        ]
+      },
+      {
+        n: 26, topic: `providencia`, tag: `Medidas Iguais`,
+        grc: [
+          `Τὸ βούλημα τῆς φύσεως καταμαθεῖν ἔστιν ἐξ ὧν οὐ διαφερόμεθα πρὸς ἀλλήλους. οἷον, ὅταν ἄλλου παιδάριον κατεάξῃ τὸ ποτήριον, πρόχειρον εὐθὺς λέγειν ὅτι «τῶν γινομένων ἐστίν.» ἴσθι οὖν, ὅτι, ὅταν καὶ τὸ σὸν κατεαγῇ, τοιοῦτον εἶναί σε δεῖ, ὁποῖον ὅτε καὶ τὸ τοῦ ἄλλου κατεάγη.`
+        ],
+        pt: [
+          `Pode-se conhecer a vontade da natureza a partir das situações em que não discordamos uns dos outros. Quando o servo de outro quebra uma taça, logo dizes: «São coisas que acontecem.» Sabe, pois, que quando a tua própria taça se quebrar, deves reagir exatamente como quando se quebrou a do outro. Transfere o mesmo critério para perdas maiores.`
+        ]
+      },
+      {
+        n: 27, topic: `providencia`, tag: `Natureza do Mal`,
+        grc: [
+          `Ὥσπερ σκοπὸς πρὸς τὸ ἀποτυχεῖν οὐ τίθεται, οὕτως οὐδὲ κακοῦ φύσις ἐν κόσμῳ γίνεται.`
+        ],
+        pt: [
+          `Assim como não se coloca um alvo para que se erre o tiro, tampouco a natureza do mal existe por si mesma no cosmos.`
+        ]
+      },
+      {
+        n: 28, topic: `controle`, tag: `Guarda da Mente`,
+        grc: [
+          `Εἰ μὲν τὸ σῶμά σού τις ἐπέτρεπε τῷ ἀπαντήσαντι, ἠγανάκτεις ἄν· ὅτι δὲ σὺ τὴν γνώμην τὴν σεαυτοῦ ἐπιτρέπεις τῷ τυχόντι, ἵνα, ἐὰν λοιδορήσηταί σοι, ταραχθῇ ἐκείνη καὶ συγχυθῇ, οὐκ αἰσχύνῃ τούτου ἕνεκα;`
+        ],
+        pt: [
+          `Se alguém entregasse teu corpo ao primeiro transeunte, indignar-te-ias; mas quando tu mesmo entregas tua própria mente ao primeiro que passa, de modo que, se ele te insultar, ela se perturbe e se confunda, não te envergonhas disso?`
+        ]
+      },
+      {
+        n: 29, topic: `etica`, tag: `Exame Antes de Agir`,
+        grc: [
+          `Ἑκάστου ἔργου σκόπει τὰ καθηγούμενα καὶ τὰ ἀκόλουθα αὐτοῦ καὶ οὕτως ἔρχου ἐπ᾽ αὐτό. εἰ δὲ μή, τὴν μὲν πρώτην προθύμως ἥξεις ἅτε μηδὲν τῶν ἑξῆς ἐντεθυμημένος, ὕστερον δὲ ἀναφανέντων δυσχερῶν τινων αἰσχρῶς ἀποστήσῃ.`,
+          `θέλεις Ὀλύμπια νικῆσαι; κἀγώ, νὴ τοὺς θεούς· κομψὸν γάρ ἐστιν. ἀλλὰ σκόπει τὰ καθηγούμενα καὶ τὰ ἀκόλουθα καὶ οὕτως ἅπτου τοῦ ἔργου. δεῖ σ᾽ εὐτακτεῖν, ἀναγκοφαγεῖν, ἀπέχεσθαι πεμμάτων, γυμνάζεσθαι πρὸς ἀνάγκην. οὕτως ἀναλύσας, εἰ ἔτι θέλεις, ἔρχου ἐπὶ τὸ φιλοσοφεῖν· εἰ δὲ μή, ὡς τὰ παιδία ἀναστραφήσῃ.`
+        ],
+        pt: [
+          `Em cada empreendimento, examina o que o precede e o que dele se segue, e só então avança. De outro modo, começarás cheio de ardor sem ponderar as consequências, e depois, surgindo as dificuldades, desistirás com vergonha.`,
+          `Queres vencer nos Jogos Olímpicos? Eu também, pelos deuses, pois é algo belo! Mas considera o que vem antes e o que vem depois: disciplina rígida, dieta severa, abstinência de guloseimas, exercícios exaustivos no calor e no frio. Ponderado tudo isso, se ainda o quiseres, aproxima-te então da filosofia; senão, mudarás de papel como as crianças.`
+        ]
+      },
+      {
+        n: 30, topic: `etica`, tag: `Deveres nas Relações`,
+        grc: [
+          `Τὰ καθήκοντα ὡς ἐπίπαν ταῖς σχέσεσι παραμετρεῖται. πατήρ ἐστιν· ὑπαγορεύεται ἐπιμελεῖσθαι, παραχωρεῖν ἁπάντων, ἀνέχεσθαι λοιδοροῦντος, παίοντος. «ἀλλὰ πατὴρ κακός ἐστι.» μή τι οὖν πρὸς ἀγαθὸν πατέρα φύσει ᾠκειώθης; ἀλλὰ πρὸς πατέρα. οὕτως οὖν τὸν γείτονα εὑρήσεις, οὕτω τὸν πολίτην, οὕτω τὸν στρατηγόν, ἐὰν τὰς σχέσεις ἐθίζῃ θεωρεῖν.`
+        ],
+        pt: [
+          `Os deveres medem-se, em geral, pelas relações. É teu pai: impõe-se cuidar dele, ceder-lhe em tudo, suportá-lo quando repreende ou fere. «Mas é um mau pai!» Porventura a natureza vinculou-te a um bom pai, ou simplesmente a um pai? Assim também encontrarás os deveres para com o irmão, o vizinho, o concidadão e o magistrado, se te habituares a contemplar as relações.`
+        ]
+      },
+      {
+        n: 31, topic: `providencia`, tag: `Piedade para com os Deuses`,
+        grc: [
+          `Τῆς περὶ τοὺς θεοὺς εὐσεβείας ἴσθι ὅτι τὸ κυριώτατον ἐκεῖνό ἐστιν, ὀρθὰς ὑπολήψεις περὶ αὐτῶν ἔχειν ὡς ὄντων καὶ διοικούντων τὰ ὅλα καλῶς καὶ δικαίως, καὶ σαυτὸν εἰς τοῦτο κατατεταχέναι, τὸ πείθεσθαι αὐτοῖς καὶ εἴκειν πᾶσι τοῖς γινομένοις καὶ ἀκολουθεῖν ἑκόντα ὡς ὑπὸ τῆς ἀρίστης γνώμης ἐπιτελουμένοις.`,
+          `οὕτω γὰρ οὐ μέμψῃ ποτὲ τοὺς θεοὺς οὔτε ἐγκαλέσεις ὡς ἀμελούμενος. σπένδειν δὲ καὶ θύειν καὶ ἀπάρχεσθαι κατὰ τὰ πάτρια ἑκάστῳ προσήκει καθαρῶς καὶ μὴ ἐπισεσυρμένως μηδὲ ἀμελῶς.`
+        ],
+        pt: [
+          `Sabe que o essencial da piedade para com os deuses consiste em ter opiniões retas a seu respeito — que existem e governam o todo com beleza e justiça — e dispor-te a obedecer-lhes, ceder a todos os acontecimentos e segui-los voluntariamente como realizados pela mais excelente sabedoria.`,
+          `Desse modo jamais censurarás os deuses nem os acusarás de negligência. Pois onde puseres o bem e o mal, ali amarás ou odiarás. Quanto a libar, sacrificar e oferecer primícias segundo os costumes pátrios, convém fazê-lo com pureza e sem descuido nem ostentação.`
+        ]
+      },
+      {
+        n: 32, topic: `providencia`, tag: `Uso da Adivinhação`,
+        grc: [
+          `Ὅταν μαντικῇ προσίῃς, μέμνησο, ὅτι τί μὲν ἀποβήσεται οὐκ οἶδας, ἀλλὰ ἥκεις ὡς παρὰ τοῦ μάντεως αὐτὸ πευσόμενος, ὁποῖον δέ τι ἐστὶν ἐλήλυθας εἰδώς, εἴπερ εἶ φιλόσοφος. εἰ γάρ ἐστί τι τῶν οὐκ ἐφ᾽ ἡμῖν, πᾶσα ἀνάγκη μήτε ἀγαθὸν αὐτὸ εἶναι μήτε κακόν. θαρρῶν οὖν ὡς ἐπὶ συμβούλους ἔρχου τοὺς θεούς.`
+        ],
+        pt: [
+          `Quando recorreres à adivinhação, lembra-te de que não sabes o que sucederá — pois vais justamente perguntá-lo ao adivinho —, mas já sabes de antemão a natureza moral disso, se és filósofo: se pertence ao que não depende de nós, não é nem um bem nem um mal. Aproxima-te dos deuses com confiança como de conselheiros e aceita o conselho dado.`
+        ]
+      },
+      {
+        n: 33, topic: `etica`, tag: `Regras de Conduta`,
+        grc: [
+          `Τάξον τινὰ ἤδη χαρακτῆρα σαυτῷ καὶ τύπον, ὃν φυλάξεις ἐπί τε σεαυτοῦ ὢν καὶ ἀνθρώποις ἐντυγχάνων. καὶ σιωπὴ τὸ πολὺ ἔστω, ἢ λαλείσθω τὰ ἀναγκαῖα καὶ δι᾽ ὀλίγων. γέλως μὴ πολὺς ἔστω μηδὲ ἐπὶ πολλοῖς μηδὲ ἀνειμένος.`,
+          `ὅρκον παραίτησαι, εἰ μὲν οἷόν τε, εἰς ἅπαν, εἰ δὲ μή, ἐκ τῶν ἐνόντων. ἑστιάσεις τὰς ἔξω καὶ ἰδιωτικὰς διακρούου· ἐν δὲ τοῖς παροῦσι περὶ τὰ σώματα ψιλῆς τῆς χρείας παραλαμβάνε, καὶ ἀπέχου τοῦ ποιοῦ καὶ πλουσίου. εἰ δέ τις ἀπαγγέλλῃ σοι, ὅτι ὁ δεῖνά σε κακῶς λέγει, μὴ ἀπολογοῦ πρὸς τὰ λεχθέντα, ἀλλ᾽ ἀποκρίνου διότι «ἠγνόει γὰρ τὰ ἄλλα τὰ προσόντα μοι κακά, ἐπεὶ οὐκ ἂν ταῦτα μόνα ἔλεγεν.»`
+        ],
+        pt: [
+          `Traça desde já para ti mesmo um caráter e um modelo que guardarás tanto a sós quanto no convívio com os homens. Que prevaleça o silêncio, ou diga-se apenas o necessário em poucas palavras; o riso não seja frequente, nem por qualquer coisa, nem desenfreado.`,
+          `Evita o juramento por completo, se possível; recusa banquetes ostentosos; quanto às necessidades do corpo, toma apenas o estritamente útil, evitando o luxo. Na conversação, evita falar de corridas, combates, comida ou de ti mesmo. E, se te contarem que fulano fala mal de ti, não te justifiques: responde antes que ele ignorava os teus outros defeitos, pois do contrário não teria mencionado apenas esses.`
+        ]
+      },
+      {
+        n: 34, topic: `controle`, tag: `Prazer e Arrependimento`,
+        grc: [
+          `Ὅταν ἡδονῆς τινος φαντασίαν λάβῃς, καθάπερ ἐπὶ τῶν ἄλλων φύλασσε σαυτόν, μὴ συναρπασθῇς ὑπ᾽ αὐτῆς· ἀλλ᾽ ἐκδεξάσθω σε τὸ πρᾶγμα καὶ ἀναβολήν τινα παρὰ σεαυτοῦ λάβε. ἔπειτα μνήσθητι ἀμφοτέρων τῶν χρόνων, καθ᾽ ὅν τε ἀπολαύσεις τῆς ἡδονῆς καὶ καθ᾽ ὃν ἀπολαύσας ὕστερον μετανοήσεις καὶ αὐτὸς σεαυτῷ λοιδορήσῃ.`
+        ],
+        pt: [
+          `Quando acolheres a impressão de algum prazer, guarda-te de ser arrastado por ela; faz o objeto aguardar e concede-te uma demora. Recorda então os dois momentos — aquele em que gozarás do prazer e aquele em que, depois, te arrependerás e censurarás a ti mesmo — e compara-os com a alegria de te teres abstido.`
+        ]
+      },
+      {
+        n: 35, topic: `etica`, tag: `Coerência na Ação`,
+        grc: [
+          `Ὅταν τι ἐγνωκὼς ὅτι ποιητέον ἐστὶ ποιῇς, μηδέποτε φύγῃς ὀφθῆναι πράσσων αὐτό, κἂν ἀλλοῖόν τι οἱ πολλοὶ μέλλωσι περὶ αὐτοῦ ὑπολαμβάνειν. εἰ μὲν γὰρ οὐκ ὀρθῶς ποιεῖς, αὐτὸ τὸ ἔργον φεῦγε· εἰ δὲ ὀρθῶς, τί φοβῇ τοὺς ἐπιπλήξοντας οὐκ ὀρθῶς;`
+        ],
+        pt: [
+          `Quando fizeres algo que discerniste dever ser feito, jamais temas ser visto praticando-o, ainda que a multidão venha a interpretá-lo mal. Se o ato é errado, evita o próprio ato; mas, se é reto, por que temerias os que te censuram sem razão?`
+        ]
+      },
+      {
+        n: 36, topic: `etica`, tag: `Medida Social`,
+        grc: [
+          `Ὡς τὸ «ἡμέρα ἐστίν» καὶ «νύξ ἐστι» πρὸς μὲν τὸ διεζευγμένον μεγάλην ἔχει ἀξίαν, πρὸς δὲ τὸ συμπεπλεγμένον ἀξίαν οὐκ ἔχει, οὕτω καὶ ἐν ἑστιάσει τὸ τὴν μείζω μερίδα ἐκλέξασθαι πρὸς μὲν τὸ σῶμα ἀξίαν ἔχει, πρὸς δὲ τὸ κοινωνικὸν ἐν ἑστιάσει οἷον δεῖ φυλάξαι ἀναξίαν ἔχει.`
+        ],
+        pt: [
+          `Assim como «é dia» e «é noite» têm valor em uma disjunção, mas não em uma conjunção simultânea, também em um banquete escolher a maior porção pode ter valor para o corpo, mas é indigno da cortesia comunitária que convém preservar à mesa.`
+        ]
+      },
+      {
+        n: 37, topic: `providencia`, tag: `Medida das Forças`,
+        grc: [
+          `Ἐὰν ὑπὲρ δύναμιν ἀναλάβῃς τι πρόσωπον, καὶ ἐν τούτῳ ἠσχημόνησας καὶ ὃ ἠδύνασο ἐκπληρῶσαι παρέλιπες.`
+        ],
+        pt: [
+          `Se assumires um papel acima de tuas forças, nele farás má figura e ainda deixarás de cumprir aquele que eras capaz de desempenhar bem.`
+        ]
+      },
+      {
+        n: 38, topic: `controle`, tag: `Cuidado com a Mente`,
+        grc: [
+          `Ἐν τῷ περιπατεῖν καθάπερ προσέχεις μὴ ἐπιβῇς ἥλῳ ἢ στρέψῃς τὸν πόδα σου, οὕτω πρόσεχε μὴ καὶ τὸ ἡγεμονικὸν βλάψῃς τὸ σεαυτοῦ. καὶ τοῦτο ἐὰν ἐφ᾽ ἑκάστου ἔργου παραφυλάσσωμεν, ἀσφαλέστερον ἁψόμεθα τοῦ ἔργου.`
+        ],
+        pt: [
+          `Assim como ao caminhar cuidas de não pisar em um prego nem torcer o pé, cuida igualmente de não ferires a tua própria faculdade diretriz; se vigiarmos isso em cada ação, empreendê-la-emos com muito maior segurança.`
+        ]
+      },
+      {
+        n: 39, topic: `etica`, tag: `Limite das Posses`,
+        grc: [
+          `Μέτρον κτήσεως τὸ σῶμα ἑκάστῳ ὡς ὁ ποὺς ὑποδήματος. ἐὰν μὲν οὖν ἐπὶ τούτου στῇς, φυλάξεις τὸ μέτρον· ἐὰν δὲ ὑπερβῇς, ὡς κατὰ κρημνοῦ λοιπὸν ἀνάγκη φέρεσθαι· καθάπερ καὶ ἐπὶ τοῦ ὑποδήματος, ἐὰν ὑπὲρ τὸν πόδα ὑπερβῇς, γίνεται κατάχρυσον ὑπόδημα, εἶτα πορφυροῦν, εἶτα κεντητόν.`
+        ],
+        pt: [
+          `A medida das posses é para cada um o próprio corpo, como o pé é a medida da sandália. Se te detiveres aí, guardarás a medida; mas, se a ultrapassares, rolarás por um precipício: assim como na sandália, ultrapassado o pé, vem o calçado dourado, depois o purpúreo, depois o bordado. Não há mais limite uma vez excedida a medida.`
+        ]
+      },
+      {
+        n: 40, topic: `etica`, tag: `Modéstia e Virtude`,
+        grc: [
+          `Αἱ γυναῖκες εὐθὺς ἀπὸ τεσσαρεσκαίδεκα ἐτῶν ὑπὸ τῶν ἀνδρῶν κυρίαι καλοῦνται. τοιγαροῦν ὁρῶσαι, ὅτι ἄλλο μὲν οὐδὲν αὐταῖς πρόσεστι, μόνον δὲ συγκοιμῶνται τοῖς ἀνδράσι, καλλωπίζεσθαι ἄρχονται καὶ ἐν τούτῳ πάσας ἔχειν τὰς ἐλπίδας. ἄξιον οὖν προσέχειν, ἵνα αἴσθωνται διότι ἐπ᾽ οὐδενὶ ἄλλῳ τιμῶνται ἢ τῷ κόσμιαι φαίνεσθαι καὶ αἰδήμονες.`
+        ],
+        pt: [
+          `Desde os catorze anos as jovens são chamadas «senhoras» pelos homens; vendo então que lhes atribuem valor pelo atrativo exterior, põem nisso toda a esperança. Convém fazê-las compreender que por nenhuma outra razão são verdadeiramente honradas senão por se mostrarem equilibradas, pudicas e virtuosas.`
+        ]
+      },
+      {
+        n: 41, topic: `etica`, tag: `Corpo vs. Espírito`,
+        grc: [
+          `Ἀφυΐας σημεῖον τὸ ἐνδιατρίβειν τοῖς περὶ τὸ σῶμα, οἷον ἐπὶ πολὺ γυμνάζεσθαι, ἐπὶ πολὺ ἐσθίειν, ἐπὶ πολὺ πίνειν, ἐπὶ πολὺ ἀποπατεῖν, ὀχεύειν. ἀλλὰ ταῦτα μὲν ἐν παρέργῳ ποιητέον· περὶ δὲ τὴν γνώμην ἡ πᾶσα ἔστω ἐπιστροφή.`
+        ],
+        pt: [
+          `É sinal de espírito pobre deter-se em demasia nos cuidados do corpo — exercitar-se demais, comer demais, beber demais. Essas coisas devem ser feitas de passagem; todo o empenho deve voltar-se para a mente.`
+        ]
+      },
+      {
+        n: 42, topic: `etica`, tag: `Quem Erra Prejudica a Si`,
+        grc: [
+          `Ὅταν τίς σε κακῶς ποιῇ ἢ κακῶς λέγῃ, μέμνησο, ὅτι καθήκειν αὐτῷ οἰόμενος ποιεῖ ἢ λέγει. οὐχ οἷόν τε οὖν ἀκολουθεῖν αὐτὸν τῷ σοὶ φαινομένῳ, ἀλλὰ τῷ ἑαυτῷ· ὥστε, εἰ κακῶς αὐτῷ φαίνεται, ἐκεῖνος βλάπτεται, ὅστις καὶ ἐξηπάτηται. ἀπὸ τούτων οὖν ὁρμώμενος πρᾴως ἕξεις πρὸς τὸν λοιδοροῦντα.`
+        ],
+        pt: [
+          `Quando alguém te fizer mal ou falar mal de ti, lembra-te de que o faz ou diz crendo que isso lhe convém. Não é possível que ele siga o que parece certo a ti, mas o que parece certo a ele mesmo; de modo que, se julga mal, é ele quem sofre o dano por estar enganado. Partindo desse princípio, serás brando para com quem te injuria e dirás a cada vez: «Assim lhe pareceu.»`
+        ]
+      },
+      {
+        n: 43, topic: `etica`, tag: `As Duas Alças`,
+        grc: [
+          `Πᾶν πρᾶγμα δύο ἔχει λαβάς, τὴν μὲν φορητήν, τὴν δὲ ἀφόρητον. ὁ ἀδελφὸς ἐὰν ἀδικῇ, ἐντεῦθεν αὐτοῦ μὴ λάμβανε, ὅτι ἀδικεῖ (αὕτη γὰρ ἡ λαβή ἐστιν αὐτοῦ ἀφόρητος), ἀλλὰ ἐκεῖθεν μᾶλλον, ὅτι ἀδελφός, ὅτι σύντροφος, καὶ λήψῃ αὐτὸ καθ᾽ ὃ φορητόν ἐστι.`
+        ],
+        pt: [
+          `Toda coisa tem duas alças: uma pela qual pode ser carregada e outra pela qual não pode ser suportada. Se teu irmão te ofende, não o segures pela alça da injustiça — pois essa é insuportável —, mas antes por esta: é teu irmão, criado contigo; e assim o tomarás pela alça suportável.`
+        ]
+      },
+      {
+        n: 44, topic: `etica`, tag: `Raciocínios Falsos`,
+        grc: [
+          `Οὗτοι οἱ λόγοι ἀσύνακτοι· «ἐγώ σου πλουσιώτερός εἰμι, ἐγώ σου ἄρα κρείσσων»· «ἐγώ σου λογιώτερος, ἐγώ σου ἄρα κρείσσων.» ἐκεῖνοι δὲ μᾶλλον συνακτικοί· «ἐγώ σου πλουσιώτερός εἰμι, ἡ ἐμὴ ἄρα κτῆσις τῆς σῆς κρείσσων»· σὺ δὲ γε οὔτε κτῆσις εἶ οὔτε λέξις.`
+        ],
+        pt: [
+          `Estes raciocínios não são conclusivos: «Sou mais rico que tu, logo sou melhor que tu»; «Sou mais eloquente que tu, logo sou melhor que tu.» Mais conclusivos são estes: «Sou mais rico que tu, logo minha posse supera a tua.» Tu, porém, não és posse nem discurso.`
+        ]
+      },
+      {
+        n: 45, topic: `etica`, tag: `Não Julgar Precipitadamente`,
+        grc: [
+          `Λούεταί τις ταχέως· μὴ εἴπῃς ὅτι κακῶς, ἀλλ᾽ ὅτι ταχέως. πίνει τις πολὺν οἶνον· μὴ εἴπῃς ὅτι κακῶς, ἀλλ᾽ ὅτι πολύν. πρὶν γὰρ διαγνῶναι τὸ δόγμα, πόθεν οἶσθα εἰ κακῶς; οὕτως οὐ συμβήσεταί σοι ἄλλων μὲν φαντασίας καταληπτικὰς λαμβάνειν, ἄλλοις δὲ συγκατατίθεσθαι.`
+        ],
+        pt: [
+          `Alguém se banha às pressas: não digas que se banha mal, mas às pressas. Alguém bebe muito vinho: não digas que bebe mal, mas que bebe muito. Antes de discernires a intenção interior, como saberias se age mal? Assim evitarás apreender impressões claras de um lado e assentir a juízos precipitados de outro.`
+        ]
+      },
+      {
+        n: 46, topic: `etica`, tag: `Obras, Não Palavras`,
+        grc: [
+          `Μηδαμοῦ σεαυτὸν εἴπῃς φιλόσοφον μηδὲ λάλει τὸ πολὺ ἐν ἰδιώταις περὶ τῶν θεωρημάτων, ἀλλὰ ποίει τὸ ἀπὸ τῶν θεωρημάτων· οἷον ἐν ἑστιάσει μὴ λέγε, πῶς δεῖ ἐσθίειν, ἀλλ᾽ ἔσθιε ὡς δεῖ. πρόβατα οὐ τὸν χόρτον φέροντα τοῖς ποιμέσιν ἐπιδεικνύει πόσον ἔφαγεν, ἀλλὰ τὴν νομὴν ἔσω πέψαντα ἔρια ἔξω φέρει καὶ γάλα· καὶ σὺ τοίνυν μὴ τὰ θεωρήματα τοῖς ἰδιώταις ἐπιδείκνυε, ἀλλ᾽ ἀπ᾽ αὐτῶν πεφθέντων τὰ ἔργα.`
+        ],
+        pt: [
+          `Em parte alguma te intitules filósofo nem fales demais entre profanos sobre teoremas, mas pratica o que decorre dos teoremas. Em um banquete, não expliques como se deve comer: come como se deve. As ovelhas não vomitam o pasto diante do pastor para mostrar quanto comeram, mas digerem o alimento interiormente e produzem lã e leite; assim também tu não exibas doutrinas aos leigos, mas mostra as obras nascidas de sua digestão interior.`
+        ]
+      },
+      {
+        n: 47, topic: `etica`, tag: `Sobriedade sem Ostentação`,
+        grc: [
+          `Ὅταν εὐτελῶς ἡρμοσμένος ᾖς κατὰ τὸ σῶμα, μὴ καλλωπίζου ἐπὶ τούτῳ μήδ᾽, ἂν ὕδωρ πίνῃς, ἐκ πάσης ἀφορμῆς λέγε ὅτι ὕδωρ πίνεις. κἂν ἀσκῆσαί ποτε πρὸς πόνον θέλῃς, σεαυτῷ καὶ μὴ τοῖς ἔξω.`
+        ],
+        pt: [
+          `Quando tiveres habituado teu corpo à frugalidade, não te vanglories disso; se bebes apenas água, não o proclames a cada oportunidade. Se quiseres exercitar-te na resistência, faze-o para ti mesmo, e não para os de fora.`
+        ]
+      },
+      {
+        n: 48, topic: `controle`, tag: `Sinais do Proficiente`,
+        grc: [
+          `Ἰδιώτου στάσις καὶ χαρακτήρ· οὐδέποτε ἐξ ἑαυτοῦ προσδοκᾷ ὠφέλειαν ἢ βλάβην, ἀλλ᾽ ἀπὸ τῶν ἔξω. φιλοσόφου στάσις καὶ χαρακτήρ· πᾶσαν ὠφέλειαν καὶ βλάβην ἐξ ἑαυτοῦ προσδοκᾷ.`,
+          `σημεῖα προκόπτοντος· οὐδένα ψέγει, οὐδένα ἐπαινεῖ, οὐδένα μέμφεται, οὐδενὶ ἐγκαλεῖ, οὐδὲν περὶ ἑαυτοῦ λέγει ὡς ὄντος τινὸς ἢ εἰδότος τι.`
+        ],
+        pt: [
+          `Postura e caráter do homem comum: jamais espera benefício ou dano de si mesmo, mas apenas das coisas exteriores. Postura e caráter do filósofo: espera todo benefício e todo dano de si mesmo.`,
+          `Sinais de quem progride: a ninguém censura, a ninguém elogia em vão, de ninguém se queixa, a ninguém acusa, nada diz de si mesmo como se fosse alguém ou soubesse algo; se encontra obstáculo, volta a culpa contra si; e se o elogiam, sorri em silêncio consigo mesmo.`
+        ]
+      },
+      {
+        n: 49, topic: `etica`, tag: `Leitura vs. Prática`,
+        grc: [
+          `Ὅταν τις ἐπὶ τῷ νοεῖν καὶ ἐξηγεῖσθαι δύνασθαι τὰ Χρυσίππου βιβλία σεμνύνηται, λέγε αὐτὸς πρὸς σεαυτόν, ὅτι «εἰ μὴ Χρύσιππος ἀσαφῶς ἐγεγράφει, οὐδὲν ἂν εἶχεν οὗτος, ἐφ᾽ ᾧ ἐσεμνύνετο.» ἐγὼ δὲ τί βούλομαι; καταμαθεῖν τὴν φύσιν καὶ ταύτῃ ἕπεσθαι.`
+        ],
+        pt: [
+          `Quando alguém se envaidece de entender e comentar os livros de Crisipo, dize a ti mesmo: «Se Crisipo não tivesse escrito de modo obscuro, este nada teria de que se gloriar.» Mas eu o que quero? Conhecer a natureza e segui-la; ao ler o intérprete, só terei proveito se puser em prática os preceitos.`
+        ]
+      },
+      {
+        n: 50, topic: `etica`, tag: `Fidelidade às Regras`,
+        grc: [
+          `Ὅσα προτίθεται, τούτοις ὡς νόμοις, ὡς ἀσεβήσων, ἂν παραβῇς, ἔμμενε. ὅ τι δ᾽ ἂν ἐρῇ τις περὶ σοῦ, μὴ ἐπιστρέφου· τοῦτο γὰρ οὐκ ἔτ᾽ ἔστι σόν.`
+        ],
+        pt: [
+          `Aos princípios que te propuseste, permanece fiel como a leis, como se cometesses impiedade caso os transgredisses. Quanto ao que digam de ti, não te voltes para isso: já não depende de ti.`
+        ]
+      },
+      {
+        n: 51, topic: `etica`, tag: `Urgência da Filosofia`,
+        grc: [
+          `Εἰς ποῖον ἔτι χρόνον ἀναβάλλῃ τὸ τῶν βελτίστων ἀξιοῦν σεαυτὸν καὶ ἐν μηδενὶ παραβαίνειν τὸν διαιροῦντα λόγον; οὐκ εἶ ἔτι μειράκιον, ἀλλὰ ἀνὴρ ἤδη τέλειος. νῦν οὖν ἀξίωσον σεαυτὸν βιοῦν ὡς τέλειον καὶ προκόπτοντα, καὶ πᾶν τὸ βέλτιστον φαινόμενον ἔστω σοι νόμος ἀπαράβατος.`
+        ],
+        pt: [
+          `Até quando adiarás considerar-te digno do melhor e em nada transgredir a razão que discerne? Já não és mais adolescente, mas homem adulto. Decide-te agora mesmo a viver como adulto e em progresso, e tudo quanto te pareça o melhor seja para ti lei inviolável.`
+        ]
+      },
+      {
+        n: 52, topic: `etica`, tag: `Os Três Lugares da Filosofia`,
+        grc: [
+          `Πρῶτος καὶ ἀναγκαιότατος τόπος ἐστὶν ἐν φιλοσοφίᾳ ὁ τῆς χρήσεως τῶν θεωρημάτων, οἷον τὸ μὴ ψεύδεσθαι· δεύτερος ὁ τῶν ἀποδείξεων, οἷον πόθεν ὅτι οὐ δεῖ ψεύδεσθαι· τρίτος ὁ αὐτῶν τούτων βεβαιωτικὸς καὶ διαρθρωτικός. ἀλλὰ ἡμεῖς τὸ ἔμπαλιν ποιοῦμεν· ἐν γὰρ τῷ τρίτῳ τόπῳ διατρίβομεν καὶ περὶ ἐκεῖνον ἔστιν ἡμῖν ἡ πᾶσα σπουδή· τοῦ δὲ πρώτου παντελῶς ἀμελοῦμεν.`
+        ],
+        pt: [
+          `O primeiro e mais necessário lugar na filosofia é a prática dos preceitos, por exemplo: não mentir. O segundo é o das demonstrações: por que não se deve mentir. O terceiro confirma e articula os anteriores. Nós, porém, fazemos o contrário: detemo-nos no terceiro e negligenciamos por completo o primeiro — assim mentimos, embora tenhamos pronta a demonstração de que não se deve mentir.`
+        ]
+      },
+      {
+        n: 53, topic: `providencia`, tag: `Hino de Cleantes & Máxima Final`,
+        grc: [
+          `Ἐπὶ παντὸς πρόχειρον ἔστω ταῦτα· «Ἄγου δέ μ᾽, ὦ Ζεῦ, καὶ σύ γ᾽ ἡ Πεπρωμένη, / ὅποι ποθ᾽ ὑμῖν εἰμι διατεταγμένος· / ὡς ἕψομαί γ᾽ ἄοκνος· ἢν δέ γε μὴ θέλω, / κακὸς γενόμενος, οὐδὲν ἧττον ἕψομαι.»`,
+          `«Ὅστις δ᾽ ἀνάγκῃ συγκεχώρηκεν καλῶς, / σοφὸς παρ᾽ ἡμῖν, καὶ τὰ θεῖ᾽ ἐπίσταται.»`,
+          `«Ἀλλ᾽ ὦ Κρίτων, εἰ ταύτῃ τοῖς θεοῖς φίλον, ταύτῃ γινέσθω. ἐμὲ δὲ Ἄνυτος καὶ Μέλητος ἀποκτεῖναι μὲν δύνανται, βλάψαι δὲ οὔ.»`
+        ],
+        pt: [
+          `Diante de toda circunstância, tem sempre à mão estes versos de Cleantes: «Conduze-me, ó Zeus, e tu também, Destino, para onde quer que me tenhais designado; seguir-vos-ei sem hesitar; e, ainda que eu não queira, tornando-me mau, nem por isso deixarei de seguir-vos.»`,
+          `E de Eurípides: «Quem se reconcilia com a necessidade com retidão é sábio entre nós e conhece as coisas divinas.»`,
+          `E de Sócrates no Críton: «Mas, ó Críton, se assim apraz aos deuses, assim se faça. Ânito e Meleto podem matar-me, mas prejudicar-me, jamais.»`
+        ]
+      }
+    ];
+
+    const HERMETICUM_DATA = [
+      {
+        id: `ch-1a`, code: `CH I, §§ 1–8`, title: `Tratado I · Poimandres: A Visão da Luz Primordial`,
+        topic: `cosmogonia`, tag: `Cosmogonia & Luz`,
+        grc: [
+          `Ἐννοίας ποτέ μοι γενομένης περὶ τῶν ὄντων καὶ μετεωρισθείσης μοι τῆς διανοίας σφόδρα, κατασχεθεισῶν μου τῶν σωματικῶν αἰσθήσεων, ἔδοξά τινα ὑπερμεγέθη μέτρῳ ἀπεριορίστῳ τυγχάνοντα καλεῖν μου τὸ ὄνομα καὶ λέγοντά μοι· «Τί βούλει ἀκοῦσαι καὶ θεάσασθαι, καὶ νοήσας μαθεῖν καὶ γνῶναι;»`,
+          `Φημὶ ἐγώ· «Σὺ γὰρ τίς εἶ;» — «Ἐγώ εἰμι», φησί, «Ποιμάνδρης ὁ τῆς αὐθεντίας νοῦς· οἶδα ὃ βούλει καὶ σύνειμί σοι πανταχοῦ.» — «Μαθεῖν», φημὶ ἐγώ, «θέλω τὰ ὄντα καὶ νοῆσαι τὴν τούτων φύσιν καὶ γνῶναι τὸν θεόν.»`,
+          `Καὶ τοῦτο εἰπὼν ἠλλάγη τῇ ἰδέᾳ, καὶ εὐθέως πάντα μοι ἤνοικτο ῥοπῇ, καὶ ὁρῶ θέαν ἀόριστον, φῶς δὲ πάντα γεγενημένα, εὔδιόν τε καὶ ἱλαρόν, καὶ ἠγάσθην ἰδών. καὶ μετ᾽ ὀλίγον σκότος κατωφερὲς ἦν ἐν μέρει γεγενημένον, φοβερόν τε καὶ στυγνόν, σκολιῶς πεπειραμένον. εἶτα εἶδον μεταβαλλόμενον τὸ σκότος εἰς ὑγράν τινα φύσιν, ἀφάτως τεταραγμένην καὶ καπνὸν ἀποδιδοῦσαν ὡς ἀπὸ πυρός· ἐκ δὲ τῆς ὑγρᾶς φύσεως ἐξεπήδησε λόγος ἅγιος ἐπὶ τὴν φύσιν καὶ πῦρ ἄκρατον ἐξεπήδησεν ἐκ τῆς ὑγρᾶς φύσεως ἄνω εἰς ὕψος.`
+        ],
+        pt: [
+          `Certa vez, achando-me absorto em meditação sobre os seres e elevado meu pensamento a grande altura, enquanto os sentidos corporais permaneciam retidos, pareceu-me ver um ser de estatura desmesurada que me chamava pelo nome e dizia: «Que desejas ouvir e contemplar, e, compreendendo pelo intelecto, aprender e conhecer?»`,
+          `Respondi eu: «Mas quem és tu?» — «Eu sou», disse ele, «Poimandres, o Intelecto (Nous) da soberania suprema; sei o que desejas e estou contigo em toda parte.» — «Desejo», disse eu, «aprender acerca dos seres, compreender sua natureza e conhecer a Deus.»`,
+          `Tendo dito isso, transfigurou-se em sua aparência, e num instante tudo se abriu diante de mim: contemplei uma visão ilimitada, tudo tornado Luz serena e jubilosamente clara, e maravilhei-me ao vê-la. Pouco depois, surgia abaixo uma treva descendente, temível e sombria, retorcida em espiral. Então vi a treva transformar-se em uma natureza úmida, indizivelmente agitada, exalando fumo como de fogo; e da Luz desceu sobre a natureza um Verbo (Logos) santo, e um fogo puro elevou-se da natureza úmida rumo às alturas.`
+        ]
+      },
+      {
+        id: `ch-1b`, code: `CH I, §§ 9–17`, title: `Tratado I · Poimandres: O Segundo Nous e o Homem Primordial`,
+        topic: `cosmogonia`, tag: `Cosmogonia & Luz`,
+        grc: [
+          `«Τὸ φῶς ἐκεῖνο», ἔφη, «ἐγὼ Νοῦς ὁ σὸς θεός, ὁ πρὸ φύσεως ὑγρᾶς τῆς ἐκ σκότους φανείσης· ὁ δὲ ἐκ Νοὸς φωτεινὸς Λόγος υἱὸς θεοῦ.» — «Τί οὖν τοῦτο;» ἔφην. — «Οὕτω γνῶθι· τὸ ἐν σοὶ βλέπον καὶ ἀκοῦον, λόγος κυρίου, ὁ δὲ νοῦς πατὴρ θεός. οὐ γὰρ διίστανται ἀπ᾽ ἀλλήλων· ἕνωσις γὰρ τούτων ἐστὶν ἡ ζωή.»`,
+          `Ὁ δὲ Νοῦς ὁ πατήρ, ὢν ζωὴ καὶ φῶς, ἀπεκύησεν Ἄνθρωπον αὑτῷ ἴσον, οὗ ἠράσθη ὡς ἰδίου τόκου· περικαλλὴς γὰρ ἦν, τὴν τοῦ πατρὸς εἰκόνα ἔχων. Καὶ παρέδωκεν αὐτῷ τὰ ἑαυτοῦ πάντα δημιουργήματα. Ὁ δὲ κατέκυψε διὰ τῆς ἁρμονίας, ἀναρρήξας τὸ κῦτος τῶν κύκλων, καὶ ἔδειξε τῇ κατωφερείᾳ φύσει τὴν καλὴν τοῦ θεοῦ μορφήν. Ἡ δὲ ἰδοῦσα ἐμειδίασεν ἔρωτι, ἅτε τοῦ Ἀνθρώπου τῆς καλλίστης μορφῆς τὸ εἶδος ἐν τῷ ὕδατι ἰδοῦσα καὶ τὸ σκίασμα ἐπὶ τῆς γῆς.`
+        ],
+        pt: [
+          `«Aquela Luz», disse ele, «sou eu, o Nous, teu Deus, anterior à natureza úmida surgida das trevas; e o Verbo luminoso nascido do Nous é Filho de Deus.» — «Que significa isso?» perguntei. — «Compreende assim: o que vê e ouve em ti é o Verbo do Senhor, e teu intelecto é o Deus Pai. Eles não se separam um do outro, pois sua união é a própria Vida.»`,
+          `Então o Nous Pai, que é Vida e Luz, gerou um Homem (Anthropos) semelhante a Si, a quem amou como a seu próprio rebento, pois era belíssimo e portava a imagem do Pai; e entregou-lhe todas as suas obras. O Homem debruçou-se através da harmonia das esferas, rompendo o invólucro dos círculos, e mostrou à natureza inferior a bela forma de Deus. Esta, vendo na água a imagem da formosura suprema e sobre a terra a sua sombra, sorriu de amor, e o Homem desceu para habitar a forma irracional: por isso o ser humano é duplo — mortal segundo o corpo, imortal segundo o Homem essencial.`
+        ]
+      },
+      {
+        id: `ch-1c`, code: `CH I, §§ 18–26`, title: `Tratado I · Poimandres: A Queda no Sono e a Ascensão Pelas Esferas`,
+        topic: `nous`, tag: `Nous & Regeneração`,
+        grc: [
+          `«Ἀναγνωρισάτω ὁ ἔννους ἑαυτὸν ὄντα ἀθάνατον, καὶ τὸν αἴτιον τοῦ θανάτου ἔρωτα, καὶ πάντα τὰ ὄντα. Ὁ μὲν ἀγαπήσας τὸ ἐκ πλάνης ἔρωτος σῶμα, οὗτος μένει ἐν τῷ σκότει πλανώμενος, αἰσθητῶς πάσχων τὰ τοῦ θανάτου. Ὁ δὲ νοήσας ἑαυτὸν εἰς τὸ ἐκλεκτὸν ἀγαθὸν χωρεῖ.»`,
+          `«Καὶ οὕτω λοιπὸν ὁρμᾷ ἄνω πρὸς τὸν πατέρα, καὶ παραδίδωσιν ἑαυτὸν ταῖς δυνάμεσι, καὶ δυνάμεις γενόμενος ἐν θεῷ γίνονται. Τοῦτό ἐστι τὸ ἀγαθὸν τέλος τοῖς γνῶσιν ἐσχηκόσι, θεωθῆναι.»`
+        ],
+        pt: [
+          `«Que aquele que possui intelecto reconheça a si mesmo como imortal e reconheça que a causa da morte é o apego apaixonado ao corpo. Quem ama o corpo nascido do erro permanece errante nas trevas, padecendo pelos sentidos as condições da morte; quem, ao contrário, compreende a si mesmo, encaminha-se para o Bem supremo.»`,
+          `Na dissolução do corpo material, o ser humano devolve às sete zonas planetárias as paixões e energias emprestadas — à primeira o crescimento e o decréscimo, à segunda a astúcia, até a sétima a falsidade — e, despojado das vestes da harmonia cósmica, ascende nu até a Ogdóada, onde canta hinos ao Pai com os seres perfeitos. «Este é o fim venturoso daqueles que alcançaram a gnose: ser divinizados.»`
+        ]
+      },
+      {
+        id: `ch-1d`, code: `CH I, §§ 27–32`, title: `Tratado I · Poimandres: A Missão e o Hino de Louvor`,
+        topic: `nous`, tag: `Nous & Regeneração`,
+        grc: [
+          `Ἐγὼ δὲ εὐχαριστήσας καὶ εὐλογήσας τὸν πατέρα τῶν ὅλων, δυναμωθεὶς ὑπ᾽ αὐτοῦ καὶ διδαχθεὶς τοῦ παντὸς τὴν φύσιν καὶ τὴν μεγίστην θέαν, ἠρξάμην κηρύσσειν τοῖς ἀνθρώποις τὸ τῆς εὐσεβείας καὶ γνώσεως κάλλος· «Ὦ λαοί, ἄνδρες γηγενεῖς, οἱ μέθῃ καὶ ὕπνῳ ἑαυτοὺς ἐκδεδωκότες καὶ τῇ ἀγνωσίᾳ τοῦ θεοῦ, νήψατε, παύσασθε δὲ κραιπαλῶντες.»`,
+          `«Ἅγιος ὁ θεὸς καὶ πατὴρ τῶν ὅλων. Ἅγιος ὁ θεός, οὗ ἡ βουλὴ τελεῖται ἀπὸ τῶν ἰδίων δυνάμεων. Ἅγιος ὁ θεός, ὃς γνωσθῆναι βούλεται καὶ γινώσκεται τοῖς ἰδίοις. Δέξαι λογικὰς θυσίας ἁγνὰς ἀπὸ ψυχῆς καὶ καρδίας πρὸς σὲ ἀνατεταμένης, ἀνεκλάλητε, ἄρρητε, σιωπῇ φωνούμενε.»`
+        ],
+        pt: [
+          `Tendo dado graças e bendito ao Pai de todas as coisas, fortalecido por Ele e instruído na natureza do Todo e na suprema visão, comecei a anunciar aos homens a beleza da piedade e da gnose: «Ó povos, homens nascidos da terra, que vos entregastes à embriaguez, ao sono e à ignorância de Deus, sede sóbrios e cessai de embriagar-vos com o sono irracional!»`,
+          `E gravei em mim o benefício de Poimandres, elevando este hino: «Santo é Deus, o Pai de todas as coisas. Santo é Deus, cuja vontade se cumpre por suas próprias potências. Santo é Deus, que deseja ser conhecido e é conhecido pelos seus. Acolhe os sacrifícios racionais puros de uma alma e de um coração voltados para Ti, ó Inefável, Indizível, pronunciado apenas no silêncio.»`
+        ]
+      },
+      {
+        id: `ch-4-11-13`, code: `CH IV, IX, XI & XIII`, title: `A Cratera, a Mente Cósmica e a Regeneração`,
+        topic: `nous`, tag: `Nous & Regeneração`,
+        grc: [
+          `[IV, 4] Κρατῆρα μέγαν πληρώσας τούτου κατέπεμψε, δοὺς κήρυκα, καὶ ἐκέλευσεν αὐτῷ κηρύξαι ταῖς τῶν ἀνθρώπων καρδίαις τάδε· «Βάπτισον σεαυτὴν ἡ δυναμένη εἰς τοῦτον τὸν κρατῆρα, ἡ πιστεύουσα ὅτι ἀνελεύσῃ πρὸς τὸν καταπέμψαντα τὸν κρατῆρα, ἡ γνωρίζουσα ἐπὶ τί γέγονας.»`,
+          `[XI, 20] Κέλευσον τῇ ψυχῇ σου εἰς Ἰνδικὴν πορευθῆναι, καὶ τάχιον σοῦ τῆς κελεύσεως ἐκεῖ ἔσται. Εἰ μὴ οὖν σεαυτὸν ἐξισώσεις τῷ θεῷ, τὸν θεὸν νοῆσαι οὐ δύνασαι· τὸ γὰρ ὅμοιον τῷ ὁμοίῳ νοητόν. Μέγεθος ἄμετρον αὔξησον, παντὸς σώματος ἐκπηδήσας, καὶ πάντα χρόνον ὑπεράρας αἰὼν γενοῦ, καὶ νοήσεις τὸν θεόν.`,
+          `[XIII, 1–3] «Ἀδύνατον σωθῆναι πρὸ τῆς παλιγγενεσίας.» — «Ἡ μήτρα ἡ σοφία νοερά, ἐν σιγῇ· καὶ τὸ σπέρμα τὸ ἀληθινὸν ἀγαθόν.» — «Τίς ἐστιν ὁ γεννησιουργός;» — «Ὁ τοῦ θεοῦ υἱός, ἄνθρωπος εἷς, θελήματι θεοῦ.»`
+        ],
+        pt: [
+          `[Tratado IV, 4 · A Cratera] Enchendo uma grande cratera de Intelecto (Nous), Deus a enviou à terra com um arauto, ordenando-lhe proclamar aos corações humanos: «Batiza-te nesta cratera, tu que o podes, tu que crês que retornarás àquele que enviou a cratera, tu que reconheces para que nasceste.»`,
+          `[Tratado XI, 20 · O Nous a Hermes] Ordena à tua alma viajar até a Índia, e ela lá estará mais rápido do que a tua ordem. Se não te igualares a Deus, não poderás compreender a Deus, pois o semelhante só é inteligível pelo semelhante. Cresce até uma grandeza sem medida, salta para fora de todo corpo, ultrapassa todo tempo, torna-te Eternidade (Aion), e então compreenderás a Deus.`,
+          `[Tratado XIII, 1–3 · Da Regeneração] «É impossível salvar-se antes do renascimento (palingenesia).» — «O ventre gerador é a sabedoria inteligível no silêncio, e a semente é o Bem verdadeiro.» — «Quem opera esse nascimento?» — «O Filho de Deus, um Homem único, pela vontade de Deus, pelo qual as dez potências divinas expulsam os doze tormentos da treva e reintegram a alma na Luz.»`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (Shim + Safe In-Memory Fallback)
+    // =========================================================================
+    const appState = {
+      theme: 'pergaminho',
+      fontSize: 19,
+      workFilter: 'all',
+      bilingualMode: 'lado-a-lado',
+      topicFilter: 'all',
+      searchQuery: '',
+      openIds: new Set(['enc-1', 'enc-5', 'enc-17', 'enc-53', 'ch-1a']),
+      tocVisible: true,
+      voiceURI: '',
+      narrationLang: 'pt',
+      rate: 0.92,
+      pitch: 0.96,
+      pauseMode: 'calma'
+    };
+
+    const PAUSE_DURATIONS = {
+      curta: { title: 350, paragraph: 320, sentence: 180 },
+      calma: { title: 650, paragraph: 580, sentence: 320 },
+      contemplativa: { title: 1000, paragraph: 900, sentence: 480 }
+    };
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('action-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          theme: appState.theme,
+          fontSize: appState.fontSize,
+          workFilter: appState.workFilter,
+          bilingualMode: appState.bilingualMode,
+          topicFilter: appState.topicFilter,
+          tocVisible: appState.tocVisible,
+          voiceURI: appState.voiceURI,
+          narrationLang: appState.narrationLang,
+          rate: appState.rate,
+          pitch: appState.pitch,
+          pauseMode: appState.pauseMode
+        });
+      } catch (e) { /* Ignore storage errors */ }
+    }
+
+    // =========================================================================
+    // 3. RENDERING HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safe.replace(regex, '<mark class="search-mark">$1</mark>');
+    }
+
+    function getAllChaptersNormalized() {
+      const enc = ENCHEIRIDION_DATA.map((c) => ({
+        id: `enc-${c.n}`,
+        work: 'encheiridion',
+        workLabel: 'Manual de Epicteto',
+        title: `Capítulo ${c.n}`,
+        speechTitle: `Manual de Epicteto. Capítulo ${c.n}.`,
+        numberLabel: String(c.n),
+        topic: c.topic,
+        tag: c.tag,
+        grc: c.grc,
+        pt: c.pt
+      }));
+      const ch = HERMETICUM_DATA.map((c) => ({
+        id: c.id,
+        work: 'hermeticum',
+        workLabel: 'Corpus Hermeticum',
+        title: `${c.code} — ${c.title}`,
+        speechTitle: `Corpus Hermeticum. ${c.title}.`,
+        numberLabel: c.code,
+        topic: c.topic,
+        tag: c.tag,
+        grc: c.grc,
+        pt: c.pt
+      }));
+      return [...enc, ...ch];
+    }
+
+    function matchesFilters(item) {
+      if (appState.workFilter !== 'all' && item.work !== appState.workFilter) return false;
+      if (appState.topicFilter !== 'all' && item.topic !== appState.topicFilter) return false;
+      if (appState.searchQuery.trim()) {
+        const q = appState.searchQuery.trim().toLowerCase();
+        const hay = [
+          item.title,
+          item.tag,
+          item.numberLabel,
+          ...item.grc,
+          ...item.pt
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      }
+      return true;
+    }
+
+    function renderChapters() {
+      const all = getAllChaptersNormalized();
+      const encContainer = document.getElementById('roll-encheiridion');
+      const chContainer = document.getElementById('roll-hermeticum');
+      const encSection = document.getElementById('encheiridion');
+      const chSection = document.getElementById('corpus-hermeticum');
+      if (!encContainer || !chContainer) return;
+
+      const query = appState.searchQuery.trim();
+      let visibleCount = 0;
+
+      const renderList = (items) => items.map((item) => {
+        const visible = matchesFilters(item);
+        if (visible) visibleCount++;
+        const isOpen = query ? visible : appState.openIds.has(item.id);
+        const isSpeaking = speechState.currentChapterId === item.id;
+        const grcHtml = item.grc.map((p) => `<p class="greek-text" lang="grc">${highlightText(p, query)}</p>`).join('');
+        const ptHtml = item.pt.map((p) => `<p lang="pt-BR">${highlightText(p, query)}</p>`).join('');
+
+        return `
+          <article class="chapter-entry${visible ? '' : ' is-hidden'}${isSpeaking ? ' is-speaking' : ''}" id="${item.id}" data-open="${isOpen ? 'true' : 'false'}">
+            <div class="chapter-bar">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <button type="button" class="chapter-toggle" aria-expanded="${isOpen ? 'true' : 'false'}" onclick="toggleChapter('${item.id}')">
+                  <span class="chapter-caret" aria-hidden="true">▸</span>
+                  <span>${escapeHtml(item.title)}</span>
+                </button>
+                <span class="chapter-theme-tag">${escapeHtml(item.tag)}</span>
+              </div>
+              <div class="chapter-actions">
+                <button type="button" class="action-link" onclick="speakChapter('${item.id}')">▶ Ouvir</button>
+                <button type="button" class="action-link" onclick="copyChapter('${item.id}', false)">Copiar</button>
+                <button type="button" class="action-link" onclick="copySectionLink('${item.id}')">Link</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="bilingual-grid" data-mode="${appState.bilingualMode}">
+                <div class="lang-col lang-grc">
+                  <span class="lang-badge">Grego Antigo (grc)</span>
+                  ${grcHtml}
+                </div>
+                <div class="lang-col lang-pt">
+                  <span class="lang-badge">Português (BR)</span>
+                  ${ptHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const encItems = all.filter((i) => i.work === 'encheiridion');
+      const chItems = all.filter((i) => i.work === 'hermeticum');
+      encContainer.innerHTML = renderList(encItems);
+      chContainer.innerHTML = renderList(chItems);
+
+      if (encSection) encSection.style.display = (appState.workFilter === 'hermeticum') ? 'none' : '';
+      if (chSection) chSection.style.display = (appState.workFilter === 'encheiridion') ? 'none' : '';
+
+      const badge = document.getElementById('visible-count-badge');
+      if (badge) {
+        badge.textContent = `${visibleCount} de ${all.length} seções visíveis`;
+      }
+    }
+
+    function renderToc() {
+      const encToc = document.getElementById('toc-encheiridion');
+      const chToc = document.getElementById('toc-hermeticum');
+      if (encToc) {
+        encToc.innerHTML = ENCHEIRIDION_DATA.map((c) =>
+          `<a class="toc-chip" href="#enc-${c.n}" onclick="jumpToChapter('enc-${c.n}')">${c.n}</a>`
+        ).join('');
+      }
+      if (chToc) {
+        chToc.innerHTML = HERMETICUM_DATA.map((c) =>
+          `<li><a href="#${c.id}" onclick="jumpToChapter('${c.id}')"><span>${escapeHtml(c.title)}</span><span class="mono-meta">${escapeHtml(c.code)}</span></a></li>`
+        ).join('');
+      }
+    }
+
+    // =========================================================================
+    // 4. READING CONTROLS (Theme, Font Size, Filters, Expand/Collapse, Copy)
+    // =========================================================================
+    function setTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === theme);
+      });
+      persistState();
+    }
+
+    function adjustFontSize(delta) {
+      appState.fontSize = Math.min(26, Math.max(15, appState.fontSize + delta));
+      document.documentElement.style.setProperty('--reader-font-size', `${appState.fontSize}px`);
+      const readout = document.getElementById('font-size-readout');
+      if (readout) readout.textContent = `${appState.fontSize}px`;
+      persistState();
+    }
+
+    function setWorkFilter(value) {
+      appState.workFilter = value;
+      renderChapters();
+      persistState();
+    }
+
+    function setBilingualMode(value) {
+      appState.bilingualMode = value;
+      document.querySelectorAll('.bilingual-grid').forEach((grid) => {
+        grid.setAttribute('data-mode', value);
+      });
+      persistState();
+    }
+
+    function setTopicFilter(topic) {
+      appState.topicFilter = topic;
+      document.querySelectorAll('[data-topic]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.topic === topic);
+      });
+      renderChapters();
+      persistState();
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = val;
+      renderChapters();
+    }
+
+    function toggleChapter(id) {
+      if (appState.openIds.has(id)) {
+        appState.openIds.delete(id);
+      } else {
+        appState.openIds.add(id);
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        const isOpen = appState.openIds.has(id);
+        el.setAttribute('data-open', isOpen ? 'true' : 'false');
+        const btn = el.querySelector('.chapter-toggle');
+        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+    }
+
+    function expandAll(open) {
+      const all = getAllChaptersNormalized();
+      if (open) {
+        all.forEach((c) => appState.openIds.add(c.id));
+      } else {
+        appState.openIds.clear();
+      }
+      renderChapters();
+      showToast(open ? 'Todas as seções foram abertas no rolo.' : 'Todas as seções foram recolhidas.');
+    }
+
+    function jumpToChapter(id) {
+      appState.openIds.add(id);
+      appState.workFilter = 'all';
+      appState.topicFilter = 'all';
+      const workSel = document.getElementById('work-filter');
+      if (workSel) workSel.value = 'all';
+      document.querySelectorAll('[data-topic]').forEach((b) => b.classList.toggle('active', b.dataset.topic === 'all'));
+      renderChapters();
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleToc() {
+      appState.tocVisible = !appState.tocVisible;
+      const content = document.getElementById('toc-content');
+      const btn = document.getElementById('btn-toggle-toc');
+      if (content) content.style.display = appState.tocVisible ? '' : 'none';
+      if (btn) btn.textContent = appState.tocVisible ? 'Ocultar sumário' : 'Mostrar sumário';
+      persistState();
+    }
+
+    async function copyPlainText(text, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+        showToast(msg || 'Texto copiado.');
+      } catch (e) {
+        showToast('Selecione e copie o texto manualmente caso o navegador bloqueie a área de transferência.');
+      }
+    }
+
+    function formatChapterText(item) {
+      const lines = [`=== ${item.workLabel} · ${item.title} ===`];
+      if (appState.bilingualMode !== 'pt') {
+        lines.push('[Grego Antigo]', ...item.grc);
+      }
+      if (appState.bilingualMode !== 'grc') {
+        lines.push('[Português]', ...item.pt);
+      }
+      return lines.join('\n\n');
+    }
+
+    function copyChapter(id) {
+      const item = getAllChaptersNormalized().find((c) => c.id === id);
+      if (!item) return;
+      copyPlainText(formatChapterText(item), `${item.title} copiado para a área de transferência.`);
+    }
+
+    function copySectionLink(id) {
+      const base = window.location.href.split('#')[0];
+      const url = `${base}#${id}`;
+      try { history.replaceState(null, '', `#${id}`); } catch (e) {}
+      copyPlainText(url, `Link da seção #${id} copiado.`);
+    }
+
+    function copyWholeVisible(onlyOpen) {
+      const items = getAllChaptersNormalized().filter((c) => {
+        if (!matchesFilters(c)) return false;
+        if (onlyOpen && !appState.openIds.has(c.id)) return false;
+        return true;
+      });
+      if (!items.length) {
+        showToast('Nenhuma seção visível para copiar.');
+        return;
+      }
+      const payload = items.map(formatChapterText).join('\n\n---\n\n');
+      copyPlainText(payload, `${items.length} seção(ões) copiada(s).`);
+    }
+
+    function copyCitation(preId, msg) {
+      const el = document.getElementById(preId);
+      if (!el) return;
+      copyPlainText(el.textContent, msg);
+    }
+
+    function copyAbntCitation(workKey) {
+      if (workKey === 'epicteto') {
+        copyPlainText(
+          `EPICTETO. Encheiridion (Manual). Ed. grega de Heinrich Schenkl (Leipzig: Teubner, 1916). Edição bilíngue de estudo: Curso Gilead.`,
+          'Citação ABNT de Epicteto copiada.'
+        );
+      } else {
+        copyPlainText(
+          `HERMES TRISMEGISTO. Corpus Hermeticum (Poimandres e Tratados). Texto grego segundo Nock & Festugière. Edição bilíngue de estudo: Curso Gilead.`,
+          'Citação ABNT do Corpus Hermeticum copiada.'
+        );
+      }
+    }
+
+    function printRoll(onlyVisible) {
+      if (onlyVisible) {
+        document.body.classList.add('print-visible-only');
+      } else {
+        document.body.classList.remove('print-visible-only');
+      }
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-visible-only'), 500);
+    }
+
+    // =========================================================================
+    // 5. NATURAL NARRATION ENGINE (Neural Voice Priority + Sentence Queue)
+    // =========================================================================
+    const speechState = {
+      voices: [],
+      sortedVoices: [],
+      queue: [],
+      index: 0,
+      playing: false,
+      paused: false,
+      currentChapterId: null,
+      pauseTimer: null,
+      keepAliveTimer: null
+    };
+
+    function scoreVoice(voice) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      let score = 0;
+
+      // Language priority
+      if (lang === 'pt-br' || lang === 'pt_br') score += 200;
+      else if (lang.startsWith('pt')) score += 150;
+      else if (lang.startsWith('el')) score += 30;
+      else return -100;
+
+      // Neural / Natural narrator voice priority
+      if (name.includes('natural') || name.includes('neural')) score += 120;
+      if (name.includes('online')) score += 45;
+      if (name.includes('google')) score += 100;
+      if (name.includes('microsoft')) score += 50;
+
+      // Named high-quality Portuguese narrator voices requested
+      const preferredNames = ['francisca', 'antonio', 'antônio', 'thalita', 'luciana', 'daniel', 'felipe', 'raquel', 'yara', 'leticia', 'humberto'];
+      if (preferredNames.some((p) => name.includes(p))) score += 85;
+
+      // Non-local cloud voices are generally neural
+      if (voice.localService === false) score += 25;
+
+      // Slight penalty for legacy robotic/espeak voices
+      if (name.includes('espeak') || name.includes('compact')) score -= 60;
+
+      return score;
+    }
+
+    function describeVoiceBadge(voice) {
+      const name = (voice.name || '').toLowerCase();
+      if (name.includes('natural') || name.includes('neural')) return 'Natural/Neural';
+      if (name.includes('google')) return 'Google Neural';
+      if (voice.localService === false) return 'Online';
+      return 'Local';
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) {
+        const badge = document.getElementById('voice-quality-badge');
+        if (badge) badge.textContent = 'Síntese de voz não suportada neste navegador.';
+        return;
+      }
+
+      const raw = window.speechSynthesis.getVoices() || [];
+      if (!raw.length) return;
+
+      speechState.voices = raw;
+      const scored = raw
+        .map((v) => ({ voice: v, score: scoreVoice(v) }))
+        .sort((a, b) => b.score - a.score);
+
+      speechState.sortedVoices = scored;
+      const select = document.getElementById('voice-select');
+      if (!select) return;
+
+      const ptNatural = scored.filter((x) => x.score >= 220);
+      const ptOther = scored.filter((x) => x.score >= 100 && x.score < 220);
+      const elVoices = scored.filter((x) => x.score > 0 && x.score < 100);
+      const otherAll = raw.filter((v) => scoreVoice(v) < 0);
+
+      let html = '';
+      const renderOpt = (v) => {
+        const tag = describeVoiceBadge(v);
+        return `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)} · ${tag})</option>`;
+      };
+
+      if (ptNatural.length) {
+        html += `<optgroup label="Vozes Naturais / Neurais em Português">${ptNatural.map((x) => renderOpt(x.voice)).join('')}</optgroup>`;
+      }
+      if (ptOther.length) {
+        html += `<optgroup label="Outras Vozes em Português">${ptOther.map((x) => renderOpt(x.voice)).join('')}</optgroup>`;
+      }
+      if (elVoices.length) {
+        html += `<optgroup label="Vozes em Grego">${elVoices.map((x) => renderOpt(x.voice)).join('')}</optgroup>`;
+      }
+      if (!ptNatural.length && !ptOther.length && otherAll.length) {
+        html += `<optgroup label="Vozes Disponíveis no Sistema">${otherAll.slice(0, 15).map(renderOpt).join('')}</optgroup>`;
+      }
+
+      select.innerHTML = html || '<option value="">Nenhuma voz disponível</option>';
+
+      // Restore user choice or auto-pick top scored voice
+      const preferred = appState.voiceURI && raw.find((v) => v.voiceURI === appState.voiceURI);
+      const best = preferred || (scored[0] && scored[0].voice) || raw[0];
+      if (best) {
+        appState.voiceURI = best.voiceURI;
+        select.value = best.voiceURI;
+        const badge = document.getElementById('voice-quality-badge');
+        if (badge) badge.textContent = `Ativa: ${best.name} (${describeVoiceBadge(best)})`;
+      }
+    }
+
+    function splitIntoSentences(text, maxLen) {
+      const limit = maxLen || 185;
+      const clean = String(text).replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+
+      // Split at natural sentence punctuation first
+      const rawParts = clean.split(/(?<=[.!?…;:»])\s+/);
+      const chunks = [];
+
+      rawParts.forEach((part) => {
+        if (part.length <= limit) {
+          chunks.push(part);
+          return;
+        }
+        // Further split long philosophical clauses on commas/conjunctions without cutting words
+        const words = part.split(' ');
+        let current = '';
+        words.forEach((w) => {
+          const candidate = current ? `${current} ${w}` : w;
+          if (candidate.length > limit && current) {
+            chunks.push(current);
+            current = w;
+          } else {
+            current = candidate;
+          }
+        });
+        if (current) chunks.push(current);
+      });
+
+      return chunks;
+    }
+
+    function buildChapterQueue(chapters) {
+      const pauses = PAUSE_DURATIONS[appState.pauseMode] || PAUSE_DURATIONS.calma;
+      const queue = [];
+
+      chapters.forEach((ch) => {
+        // Chapter title segment
+        queue.push({
+          chapterId: ch.id,
+          chapterTitle: ch.title,
+          type: 'title',
+          lang: 'pt-BR',
+          text: ch.speechTitle,
+          pauseAfterMs: pauses.title
+        });
+
+        // Optional Greek reading
+        if (appState.narrationLang === 'bilingual') {
+          ch.grc.forEach((para, pIdx) => {
+            const sents = splitIntoSentences(para, 160);
+            sents.forEach((s, sIdx) => {
+              const isLastInPara = sIdx === sents.length - 1;
+              queue.push({
+                chapterId: ch.id,
+                chapterTitle: ch.title,
+                type: 'greek',
+                lang: 'el-GR',
+                text: s,
+                pauseAfterMs: isLastInPara ? pauses.paragraph : pauses.sentence
+              });
+            });
+          });
+        }
+
+        // Portuguese translation paragraphs split by sentence
+        ch.pt.forEach((para, pIdx) => {
+          const sents = splitIntoSentences(para, 185);
+          sents.forEach((s, sIdx) => {
+            const isLastInPara = sIdx === sents.length - 1;
+            queue.push({
+              chapterId: ch.id,
+              chapterTitle: ch.title,
+              type: 'paragraph',
+              lang: 'pt-BR',
+              text: s,
+              pauseAfterMs: isLastInPara ? pauses.paragraph : pauses.sentence
+            });
+          });
+        });
+      });
+
+      return queue;
+    }
+
+    function updateNarrationUI() {
+      const playBtn = document.getElementById('btn-play-roll');
+      const pauseBtn = document.getElementById('btn-pause-roll');
+      const nextBtn = document.getElementById('btn-next-roll');
+      const stopBtn = document.getElementById('btn-stop-roll');
+      const statusText = document.getElementById('narration-status-text');
+      const progressMeta = document.getElementById('narration-progress-meta');
+
+      if (playBtn) playBtn.disabled = speechState.playing;
+      if (pauseBtn) {
+        pauseBtn.disabled = !speechState.playing;
+        pauseBtn.textContent = speechState.paused ? '▶ Retomar' : '⏸ Pausar';
+      }
+      if (nextBtn) nextBtn.disabled = !speechState.playing;
+      if (stopBtn) stopBtn.disabled = !speechState.playing;
+
+      document.querySelectorAll('.chapter-entry.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+      if (speechState.playing && speechState.currentChapterId) {
+        const activeEl = document.getElementById(speechState.currentChapterId);
+        if (activeEl) activeEl.classList.add('is-speaking');
+      }
+
+      if (statusText && progressMeta) {
+        if (!speechState.playing) {
+          statusText.textContent = 'Pronto para narrar. Textos longos são divididos automaticamente em frases para evitar cortes.';
+          progressMeta.textContent = '';
+        } else {
+          const item = speechState.queue[speechState.index];
+          statusText.textContent = speechState.paused
+            ? `Pausado em: ${item ? item.chapterTitle : 'Leitura'}`
+            : `Narrando: ${item ? item.chapterTitle : 'Leitura'}`;
+          progressMeta.textContent = `Frase ${Math.min(speechState.index + 1, speechState.queue.length)} de ${speechState.queue.length}`;
+        }
+      }
+    }
+
+    function getSelectedVoiceForLang(targetLang) {
+      if (targetLang === 'el-GR') {
+        const elVoice = speechState.voices.find((v) => (v.lang || '').toLowerCase().startsWith('el'));
+        if (elVoice) return elVoice;
+      }
+      return speechState.voices.find((v) => v.voiceURI === appState.voiceURI) || speechState.voices[0] || null;
+    }
+
+    function speakNextInQueue() {
+      if (!speechState.playing || speechState.paused) return;
+      if (speechState.index >= speechState.queue.length) {
+        stopSpeech();
+        showToast('Leitura em voz alta concluída.');
+        return;
+      }
+
+      const item = speechState.queue[speechState.index];
+      speechState.currentChapterId = item.chapterId;
+
+      // Ensure active chapter is expanded in UI
+      if (!appState.openIds.has(item.chapterId)) {
+        appState.openIds.add(item.chapterId);
+        const el = document.getElementById(item.chapterId);
+        if (el) el.setAttribute('data-open', 'true');
+      }
+
+      updateNarrationUI();
+
+      const utt = new SpeechSynthesisUtterance(item.text);
+      const voice = getSelectedVoiceForLang(item.lang);
+      if (voice) {
+        utt.voice = voice;
+        utt.lang = voice.lang;
+      } else {
+        utt.lang = item.lang;
+      }
+
+      // Calm narrator cadence: slightly slower on titles
+      utt.rate = item.type === 'title' ? Math.max(0.7, appState.rate * 0.94) : appState.rate;
+      utt.pitch = appState.pitch;
+
+      utt.onend = () => {
+        if (!speechState.playing || speechState.paused) return;
+        speechState.index++;
+        clearTimeout(speechState.pauseTimer);
+        speechState.pauseTimer = setTimeout(() => {
+          speakNextInQueue();
+        }, item.pauseAfterMs);
+      };
+
+      utt.onerror = () => {
+        if (!speechState.playing) return;
+        speechState.index++;
+        clearTimeout(speechState.pauseTimer);
+        speechState.pauseTimer = setTimeout(() => speakNextInQueue(), 200);
+      };
+
+      try {
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        stopSpeech();
+      }
+    }
+
+    function startQueue(chapters) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Seu navegador não oferece suporte à leitura em voz alta (Web Speech API).');
+        return;
+      }
+      stopSpeech();
+      if (!chapters.length) {
+        showToast('Nenhuma seção visível para narrar.');
+        return;
+      }
+      speechState.queue = buildChapterQueue(chapters);
+      speechState.index = 0;
+      speechState.playing = true;
+      speechState.paused = false;
+
+      // Chrome watchdog against silent pause bug on long sessions
+      clearInterval(speechState.keepAliveTimer);
+      speechState.keepAliveTimer = setInterval(() => {
+        if (speechState.playing && !speechState.paused && window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+      }, 5000);
+
+      speakNextInQueue();
+    }
+
+    function playRollFromStart() {
+      const visibleChapters = getAllChaptersNormalized().filter(matchesFilters);
+      startQueue(visibleChapters);
+    }
+
+    function speakChapter(id) {
+      const allVisible = getAllChaptersNormalized().filter(matchesFilters);
+      const startIdx = allVisible.findIndex((c) => c.id === id);
+      if (startIdx === -1) {
+        const single = getAllChaptersNormalized().find((c) => c.id === id);
+        if (single) startQueue([single]);
+        return;
+      }
+      startQueue(allVisible.slice(startIdx));
+    }
+
+    function togglePauseSpeech() {
+      if (!speechState.playing || !('speechSynthesis' in window)) return;
+      if (speechState.paused) {
+        speechState.paused = false;
+        window.speechSynthesis.resume();
+        if (!window.speechSynthesis.speaking) {
+          speakNextInQueue();
+        }
+      } else {
+        speechState.paused = true;
+        clearTimeout(speechState.pauseTimer);
+        window.speechSynthesis.pause();
+      }
+      updateNarrationUI();
+    }
+
+    function skipToNextSection() {
+      if (!speechState.playing) return;
+      const currentId = speechState.currentChapterId;
+      const nextIdx = speechState.queue.findIndex((q, idx) => idx > speechState.index && q.chapterId !== currentId);
+      if (nextIdx === -1) {
+        stopSpeech();
+        return;
+      }
+      clearTimeout(speechState.pauseTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      speechState.index = nextIdx;
+      speechState.paused = false;
+      speakNextInQueue();
+    }
+
+    function stopSpeech() {
+      speechState.playing = false;
+      speechState.paused = false;
+      speechState.currentChapterId = null;
+      clearTimeout(speechState.pauseTimer);
+      clearInterval(speechState.keepAliveTimer);
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      updateNarrationUI();
+    }
+
+    function testSelectedVoice() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Síntese de voz indisponível neste navegador.');
+        return;
+      }
+      stopSpeech();
+      const utt = new SpeechSynthesisUtterance(
+        'Curso Gilead. Edição bilíngue em rolo. Das coisas que existem, umas dependem de nós e outras não dependem de nós.'
+      );
+      const voice = getSelectedVoiceForLang('pt-BR');
+      if (voice) {
+        utt.voice = voice;
+        utt.lang = voice.lang;
+      } else {
+        utt.lang = 'pt-BR';
+      }
+      utt.rate = appState.rate;
+      utt.pitch = appState.pitch;
+      window.speechSynthesis.speak(utt);
+      showToast(voice ? `Testando voz: ${voice.name}` : 'Testando voz padrão do navegador.');
+    }
+
+    function onVoiceChange(uri) {
+      appState.voiceURI = uri;
+      const voice = speechState.voices.find((v) => v.voiceURI === uri);
+      const badge = document.getElementById('voice-quality-badge');
+      if (badge && voice) {
+        badge.textContent = `Ativa: ${voice.name} (${describeVoiceBadge(voice)})`;
+      }
+      persistState();
+    }
+
+    function onNarrationLangChange(val) {
+      appState.narrationLang = val;
+      persistState();
+    }
+
+    function onRateChange(val) {
+      appState.rate = parseFloat(val);
+      const el = document.getElementById('rate-readout');
+      if (el) el.textContent = `${appState.rate.toFixed(2)}×`;
+      persistState();
+    }
+
+    function onPitchChange(val) {
+      appState.pitch = parseFloat(val);
+      const el = document.getElementById('pitch-readout');
+      if (el) el.textContent = appState.pitch.toFixed(2);
+      persistState();
+    }
+
+    function onPauseModeChange(val) {
+      appState.pauseMode = val;
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.fontSize) appState.fontSize = saved.fontSize;
+            if (saved.workFilter) appState.workFilter = saved.workFilter;
+            if (saved.bilingualMode) appState.bilingualMode = saved.bilingualMode;
+            if (saved.topicFilter) appState.topicFilter = saved.topicFilter;
+            if (typeof saved.tocVisible === 'boolean') appState.tocVisible = saved.tocVisible;
+            if (saved.voiceURI) appState.voiceURI = saved.voiceURI;
+            if (saved.narrationLang) appState.narrationLang = saved.narrationLang;
+            if (saved.rate) appState.rate = saved.rate;
+            if (saved.pitch) appState.pitch = saved.pitch;
+            if (saved.pauseMode) appState.pauseMode = saved.pauseMode;
+          }
+        } catch (e) {}
+      }
+
+      setTheme(appState.theme);
+      document.documentElement.style.setProperty('--reader-font-size', `${appState.fontSize}px`);
+
+      const fsReadout = document.getElementById('font-size-readout');
+      if (fsReadout) fsReadout.textContent = `${appState.fontSize}px`;
+      const wf = document.getElementById('work-filter');
+      if (wf) wf.value = appState.workFilter;
+      const bm = document.getElementById('bilingual-mode');
+      if (bm) bm.value = appState.bilingualMode;
+      const nl = document.getElementById('narration-lang-mode');
+      if (nl) nl.value = appState.narrationLang;
+      const rs = document.getElementById('rate-slider');
+      if (rs) rs.value = String(appState.rate);
+      const rr = document.getElementById('rate-readout');
+      if (rr) rr.textContent = `${appState.rate.toFixed(2)}×`;
+      const ps = document.getElementById('pitch-slider');
+      if (ps) ps.value = String(appState.pitch);
+      const pr = document.getElementById('pitch-readout');
+      if (pr) pr.textContent = appState.pitch.toFixed(2);
+      const pm = document.getElementById('pause-select');
+      if (pm) pm.value = appState.pauseMode;
+
+      document.querySelectorAll('[data-topic]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.topic === appState.topicFilter);
+      });
+
+      if (!appState.tocVisible) {
+        const tocContent = document.getElementById('toc-content');
+        const tocBtn = document.getElementById('btn-toggle-toc');
+        if (tocContent) tocContent.style.display = 'none';
+        if (tocBtn) tocBtn.textContent = 'Mostrar sumário';
+      }
+
+      renderToc();
+      renderChapters();
+      updateNarrationUI();
+
+      // Open anchored section if URL has hash
+      if (window.location.hash) {
+        const hashId = window.location.hash.slice(1);
+        if (hashId.startsWith('enc-') || hashId.startsWith('ch-')) {
+          appState.openIds.add(hashId);
+          renderChapters();
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+        setTimeout(populateVoices, 400);
+        setTimeout(populateVoices, 1200);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
